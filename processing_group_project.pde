@@ -1,3 +1,5 @@
+//MAIN METHOD
+
 //goals for this week need to get a github up and learn how to use it 
 //aswell as getting the program to read the data from a csv and sort that data into classes
 
