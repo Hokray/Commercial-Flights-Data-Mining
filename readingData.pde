@@ -1,4 +1,4 @@
-class readingData
+claagsdgdsßss readingData
 {
  
   
