@@ -1,7 +1,5 @@
 class readingData
-{
- 
-  
+{ 
   // this class should read the data from a csv file and store each line in a seperate class the seperate instances of the class can be done in the main 
   
   String airline;
@@ -12,6 +10,7 @@ class readingData
   int distanceTraveled;
   Table row;
   
+  //Constructor of class readingData
   readingData(TableRow row)
   {
     airline = row.getString("MKT_CARRIER");
@@ -22,11 +21,9 @@ class readingData
     distanceTraveled = row.getInt("DISTANCE");
   } 
   
-  
+  //this method print the flight data to the terminal (for testing!)
   void printData()
-  { 
-     
-       
+  {    
        println(row + "on the date " + flightDate + " a plane from " + departureState + " left for " 
        + arrivalState + " over a total distance of " + distanceTraveled);// just some smaple text
 

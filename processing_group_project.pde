@@ -32,7 +32,7 @@ void setup()
 }
 
 void draw() {
-    fill(0);
+    background(0);
     textFont(stdFont);
     readingData data0 = dataList.get(0);
     readingData data1 = dataList.get(1);
