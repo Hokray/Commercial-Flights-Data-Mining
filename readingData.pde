@@ -4,6 +4,8 @@ class readingData
   
   // this class should read the data from a csv file and store each line in a seperate class the seperate instances of the class can be done in the main 
   
+  String airline;
+  String flNumber;
   String flightDate;
   String departureState;
   String arrivalState;
@@ -12,6 +14,8 @@ class readingData
   
   readingData(TableRow row)
   {
+    airline = row.getString("MKT_CARRIER");
+    flNumber = row.getString("MKT_CARRIER_FL_NUM");
     flightDate = row.getString("FL_DATE");   // this is an example of how the searching system through rows works you give it the row you want to search through and it will print out its element 
     departureState = row.getString("ORIGIN_CITY_NAME");   
     arrivalState = row.getString("DEST_CITY_NAME");   
