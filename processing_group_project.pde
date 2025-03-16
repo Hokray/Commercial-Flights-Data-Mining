@@ -98,3 +98,19 @@ void keyPressed() {
     }
   }
 }
+
+
+  
+}
+
+void draw() {
+    background(0);
+    textFont(stdFont);
+    readingData data0 = dataList.get(0);
+    readingData data1 = dataList.get(1);
+    readingData data2 = dataList.get(2);
+    text("" + data0.airline + " " + data0.flNumber + ". Departing " + data0.departureState + " and arriving at " + data0.arrivalState, 100, 100);
+    text("" + data1.airline + " " + data1.flNumber + ". Departing " + data1.departureState + " and arriving at " + data1.arrivalState, 100, 150);
+    text("" + data2.airline + " " + data2.flNumber + ". Departing " + data2.departureState + " and arriving at " + data2.arrivalState, 100, 200);
+}
+
