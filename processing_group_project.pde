@@ -61,7 +61,7 @@ void draw() {
   text("Number entered: " + storedNumber, 50, 150);
 
   if (storedNumber >= 1 && storedNumber <= pages) {
-    for (int i = storedNumber * 20 - 1; i < storedNumber * 20+ 20; i++) {
+    for (int i = (storedNumber-1) * 20; i < (storedNumber-1) * 20 + 20; i++) {
       readingData data = dataList.get(i);
       text(i+1 +")  "+ data.airline + " " + data.flNumber + ". Departing " + data.departureState + " and arriving at " + data.arrivalState, 400, textPrY);
       textPrY += 35;
@@ -98,19 +98,3 @@ void keyPressed() {
     }
   }
 }
-
-
-  
-}
-
-void draw() {
-    background(0);
-    textFont(stdFont);
-    readingData data0 = dataList.get(0);
-    readingData data1 = dataList.get(1);
-    readingData data2 = dataList.get(2);
-    text("" + data0.airline + " " + data0.flNumber + ". Departing " + data0.departureState + " and arriving at " + data0.arrivalState, 100, 100);
-    text("" + data1.airline + " " + data1.flNumber + ". Departing " + data1.departureState + " and arriving at " + data1.arrivalState, 100, 150);
-    text("" + data2.airline + " " + data2.flNumber + ". Departing " + data2.departureState + " and arriving at " + data2.arrivalState, 100, 200);
-}
-
