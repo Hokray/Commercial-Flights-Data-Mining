@@ -96,10 +96,10 @@ void draw() {
     Integer value = destinationFrequencies.get(airport);
     int rectLeft = 50 + i*20;
     int rectRight = rectLeft+15;
-    int rectBottom = base;
-    int rectTop = rectBottom - 100 + value/100;
+    int rectTop = base - 100 - value/100;
+    int rectHeight = value/100;
     
-    rect(rectLeft, rectTop, rectRight, rectBottom);
+    rect(rectLeft, rectTop, 15, rectHeight);
     //System.out.println(key + " " + value);
     ++i;
   }
