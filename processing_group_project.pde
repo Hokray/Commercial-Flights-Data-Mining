@@ -81,16 +81,14 @@ void setup()
     System.out.println(key + " " + value);
     ++i;
   }
-  
+
+  dataList.get(0).printData();
   
   // create the screens
   screenMain = new Screen(1, 180);
-  screenSearch = new Screen(2, 150);
-  screenGraph = new Screen(3, 130);
-  
+  screenSearch = new Screen(2, 0);
+  screenGraph = new Screen(3, 0);
 }
-
-
 void draw() {
   screenMain.draw();
   screenSearch.draw();
@@ -104,9 +102,10 @@ void mousePressed() {
   } else {
     inputActive = false; // Deactivate input if click is outside the box
   }
-  if (screenMain.widgets.get(0).onWidget(mouseX, mouseY)) currentScreen = 1;
-  if (screenMain.widgets.get(1).onWidget(mouseX, mouseY)) currentScreen = 2;
-  if (screenMain.widgets.get(2).onWidget(mouseX, mouseY)) currentScreen = 3;
+  if (screenMain.widgets.get(0).onWidget(mouseX, mouseY) && currentScreen == 1) currentScreen = 3;
+  if (screenMain.widgets.get(1).onWidget(mouseX, mouseY) && currentScreen == 1) currentScreen = 2;
+  if (screenSearch.widgets.get(0).onWidget(mouseX, mouseY) && currentScreen == 2) currentScreen = 1;
+  if (screenGraph.widgets.get(0).onWidget(mouseX, mouseY) && currentScreen == 3) currentScreen = 1;
 }
 
 // Capture keyboard input
