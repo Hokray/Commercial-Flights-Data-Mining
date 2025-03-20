@@ -10,7 +10,10 @@ class Screen
     this.screen_id = screen_id;
     this.screen_bc = screen_bc;
     widgets = new ArrayList();
-    // add a button which changes the screen
+    // add buttons which changes the screen
+    if (screen_id == 1) {
+      addWidget(250, 250, 150, 100, 255, "Graphs");
+    }
     addWidget(50, 250, 50, 50, 255, "Main");
     addWidget(50, 350, 50, 50, 255, "Search");
     addWidget(50, 450, 50, 50, 255, "Graph");
@@ -18,7 +21,7 @@ class Screen
   
   void draw() {
     if (currentScreen == 2) { // masha's code relocated
-      background(0);
+     background(0);
      textFont(stdFont);
       int textPrY = 20; // Starting point of printing the flights - Y coordinate
     
