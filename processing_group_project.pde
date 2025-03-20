@@ -6,6 +6,9 @@
 Table table;
 ArrayList<readingData> dataList = new ArrayList<>();
 PFont stdFont;
+Screen screenGraph;
+Screen screenSearch;
+Screen screenMain;
 int cntNumFl = 0; //Counting the number of flights in total
 int pages = 0;    //Pages to show the information
 
@@ -16,7 +19,7 @@ int boxX = 220;
 int boxY = 25;
 int boxWidth = 50;
 int boxHeight = 40;
-
+int currentScreen = 1;   // id if current screen (starts on screen 1 for now) 
 
 void setup()
 {
@@ -37,36 +40,17 @@ void setup()
   }
 
   dataList.get(0).printData();
+  
+  // create the screens
+  screenMain = new Screen(1, 180);
+  screenSearch = new Screen(2, 150);
+  screenGraph = new Screen(3, 130);
 }
 
 void draw() {
-  background(0);
-  textFont(stdFont);
-  int textPrY = 20; // Starting point of printing the flights - Y coordinate
-
-  //counting the number of "pages" so all the fliets will fit in
-  int pages = int(cntNumFl/20);
-
-  text("Click to enter a page number ", 50, 50);
-  text("between 1 - " + pages, 80, 70);
-  noStroke();
-  fill(255);
-  rect(boxX, boxY, boxWidth, boxHeight, 10);
-
-  // Displaing input text
-  fill(0);
-  text(userInput, boxX + 15, boxY + 27);
-
-  fill(255);
-  text("Number entered: " + storedNumber, 50, 150);
-
-  if (storedNumber >= 1 && storedNumber <= pages) {
-    for (int i = (storedNumber - 1) * 20; i < (storedNumber - 1) * 20+ 20; i++) {
-      readingData data = dataList.get(i);
-      text(i+1 +")  "+ data.airline + " " + data.flNumber + ". Departing " + data.departureState + " and arriving at " + data.arrivalState, 400, textPrY);
-      textPrY += 35;
-    }
-  }
+  screenMain.draw();
+  screenSearch.draw();
+  screenGraph.draw();
 }
 
 void mousePressed() {
@@ -76,6 +60,9 @@ void mousePressed() {
   } else {
     inputActive = false; // Deactivate input if click is outside the box
   }
+  if (screenMain.widgets.get(0).onWidget(mouseX, mouseY)) currentScreen = 1;
+  if (screenMain.widgets.get(1).onWidget(mouseX, mouseY)) currentScreen = 2;
+  if (screenMain.widgets.get(2).onWidget(mouseX, mouseY)) currentScreen = 3;
 }
 
 // Capture keyboard input
