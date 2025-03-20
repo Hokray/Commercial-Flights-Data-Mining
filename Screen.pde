@@ -66,7 +66,7 @@ class Screen
 //        background(0);
         textFont(stdFont);
         
-      background(0);
+//      background(0);
       textFont(stdFont);
       
       int i = 0;
