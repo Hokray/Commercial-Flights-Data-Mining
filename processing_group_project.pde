@@ -7,6 +7,9 @@ import java.util.*;
 Table table;
 ArrayList<readingData> dataList = new ArrayList<>();
 PFont stdFont;
+Screen screenGraph;
+Screen screenSearch;
+Screen screenMain;
 int cntNumFl = 0; //Counting the number of flights in total
 int pages = 0;    //Pages to show the information
 
@@ -17,31 +20,7 @@ int boxX = 220;
 int boxY = 25;
 int boxWidth = 50;
 int boxHeight = 40;
-
-HashMap<String, Integer> destinationFrequencies = new HashMap<String, Integer>();
-Map<String, Integer> sortedDestinationFrequencies;
-
-HashMap<String, Integer> sortByValue(HashMap<String, Integer> hm) {
-        // Create a list from elements of HashMap
-        List<Map.Entry<String, Integer> > list =
-        
-               new LinkedList<Map.Entry<String, Integer> >(hm.entrySet());
-
-        // Sort the list
-        Collections.sort(list, new Comparator<Map.Entry<String, Integer> >() {
-            public int compare(Map.Entry<String, Integer> o1, 
-                               Map.Entry<String, Integer> o2) {
-                return (o2.getValue()).compareTo(o1.getValue());
-            }
-        });
-        
-        // put data from sorted list to hashmap 
-        HashMap<String, Integer> temp = new LinkedHashMap<String, Integer>();
-        for (Map.Entry<String, Integer> aa : list) {
-            temp.put(aa.getKey(), aa.getValue());
-        }
-        return temp;
-    }
+int currentScreen = 1;   // id if current screen (starts on screen 1 for now) 
 
 void setup()
 {
@@ -104,7 +83,18 @@ void draw() {
     ++i;
   }
 
+  dataList.get(0).printData();
   
+  // create the screens
+  screenMain = new Screen(1, 180);
+  screenSearch = new Screen(2, 150);
+  screenGraph = new Screen(3, 130);
+}
+
+void draw() {
+  screenMain.draw();
+  screenSearch.draw();
+  screenGraph.draw();
 }
 
 void mousePressed() {
@@ -114,6 +104,9 @@ void mousePressed() {
   } else {
     inputActive = false; // Deactivate input if click is outside the box
   }
+  if (screenMain.widgets.get(0).onWidget(mouseX, mouseY)) currentScreen = 1;
+  if (screenMain.widgets.get(1).onWidget(mouseX, mouseY)) currentScreen = 2;
+  if (screenMain.widgets.get(2).onWidget(mouseX, mouseY)) currentScreen = 3;
 }
 
 // Capture keyboard input
