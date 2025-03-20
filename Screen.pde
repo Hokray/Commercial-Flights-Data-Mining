@@ -10,16 +10,31 @@ class Screen
     this.screen_id = screen_id;
     this.screen_bc = screen_bc;
     widgets = new ArrayList();
-    // add a button which changes the screen
-    addWidget(50, 250, 50, 50, 255, "Main");
-    addWidget(50, 350, 50, 50, 255, "Search");
-    addWidget(50, 450, 50, 50, 255, "Graph");
+    // add buttons which changes the screen
+    if (screen_id == 1) {
+      addWidget(250, 250, 150, 100, 255, "Graphs");
+      addWidget(750, 250, 150, 100, 255, "Search");
+    }
+    if (screen_id == 2 || screen_id == 3) {
+      addWidget(1000, 100, 100, 50, 255, "Go Back");
+    }
   }
   
   void draw() {
+        if (currentScreen == screen_id) {
+      background(screen_bc);
+      for (int i = 0; i<widgets.size(); i++) {
+        Widget aWidget = (Widget) widgets.get(i);
+        aWidget.draw();
+      }
+      text(screen_id, 100, 100);
+    }
     if (currentScreen == 2) { // masha's code relocated
-      background(0);
-      textFont(stdFont);
+
+//     background(0);
+     textFont(stdFont);
+
+
       int textPrY = 20; // Starting point of printing the flights - Y coordinate
     
       //counting the number of "pages" so all the fliets will fit in
@@ -46,7 +61,10 @@ class Screen
         }
       } 
     }
-    else if (currentScreen == 3) { // Kevin graph
+
+    if (currentScreen == 3) { // Kevin graph
+//        background(0);
+        textFont(stdFont);
         
       background(0);
       textFont(stdFont);
@@ -102,14 +120,6 @@ class Screen
       
     
         
-    }
-    else if (currentScreen == screen_id) {
-      background(screen_bc);
-      for (int i = 0; i<widgets.size(); i++) {
-        Widget aWidget = (Widget) widgets.get(i);
-        aWidget.draw();
-      }
-      text(screen_id, 100, 100);
     }
   }
   
