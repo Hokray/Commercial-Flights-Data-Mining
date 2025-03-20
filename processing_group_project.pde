@@ -21,6 +21,30 @@ int boxY = 25;
 int boxWidth = 50;
 int boxHeight = 40;
 int currentScreen = 1;   // id if current screen (starts on screen 1 for now) 
+HashMap<String, Integer> destinationFrequencies = new HashMap();
+Map<String, Integer> sortedDestinationFrequencies;
+
+HashMap<String, Integer> sortByValue(HashMap<String, Integer> hm) {
+        // Create a list from elements of HashMap
+        List<Map.Entry<String, Integer> > list =
+        
+               new LinkedList<Map.Entry<String, Integer> >(hm.entrySet());
+
+        // Sort the list
+        Collections.sort(list, new Comparator<Map.Entry<String, Integer> >() {
+            public int compare(Map.Entry<String, Integer> o1, 
+                               Map.Entry<String, Integer> o2) {
+                return (o2.getValue()).compareTo(o1.getValue());
+            }
+        });
+        
+        // put data from sorted list to hashmap 
+        HashMap<String, Integer> temp = new LinkedHashMap<String, Integer>();
+        for (Map.Entry<String, Integer> aa : list) {
+            temp.put(aa.getKey(), aa.getValue());
+        }
+        return temp;
+}
 
 void setup()
 {
@@ -50,7 +74,7 @@ void setup()
   sortedDestinationFrequencies = sortByValue(destinationFrequencies);  
   
   int i = 0;
-  for (String airport: sortedDestinationFrequencies.keySet()) {
+  for (String airport : sortedDestinationFrequencies.keySet()) {
     if (i == 10) break;
     String key = airport.toString();
     Integer value = destinationFrequencies.get(airport);
@@ -59,37 +83,13 @@ void setup()
   }
   
   
-  
-}
-
-void draw() {
-  background(0);
-  textFont(stdFont);
-  
-  int i = 0;
-  int base = 500;
-  
-  for (String airport: sortedDestinationFrequencies.keySet()) {
-    if (i == 40) break;
-    String key = airport.toString();
-    Integer value = destinationFrequencies.get(airport);
-    int rectLeft = 50 + i*20;
-    int rectRight = rectLeft+15;
-    int rectTop = base - 100 - value/100;
-    int rectHeight = value/100;
-    
-    rect(rectLeft, rectTop, 15, rectHeight);
-    //System.out.println(key + " " + value);
-    ++i;
-  }
-
-  dataList.get(0).printData();
-  
   // create the screens
   screenMain = new Screen(1, 180);
   screenSearch = new Screen(2, 150);
   screenGraph = new Screen(3, 130);
+  
 }
+
 
 void draw() {
   screenMain.draw();
