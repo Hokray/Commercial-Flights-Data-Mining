@@ -61,7 +61,7 @@ void draw() {
   text("Number entered: " + storedNumber, 50, 150);
 
   if (storedNumber >= 1 && storedNumber <= pages) {
-    for (int i = (storedNumber-1) * 20; i < (storedNumber-1) * 20 + 20; i++) {
+    for (int i = (storedNumber - 1) * 20; i < (storedNumber - 1) * 20+ 20; i++) {
       readingData data = dataList.get(i);
       text(i+1 +")  "+ data.airline + " " + data.flNumber + ". Departing " + data.departureState + " and arriving at " + data.arrivalState, 400, textPrY);
       textPrY += 35;
