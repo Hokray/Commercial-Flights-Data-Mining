@@ -81,16 +81,14 @@ void setup()
     System.out.println(key + " " + value);
     ++i;
   }
-  
+
+  dataList.get(0).printData();
   
   // create the screens
   screenMain = new Screen(1, 180);
   screenSearch = new Screen(2, 150);
   screenGraph = new Screen(3, 130);
-  
 }
-
-
 void draw() {
   screenMain.draw();
   screenSearch.draw();
