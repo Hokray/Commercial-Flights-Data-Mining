@@ -1,10 +1,12 @@
-class Screen 
+class Screen //REVIEW CLASS SCREEN
 {
   ArrayList<Widget> widgets;
   Widget changeButton;
   int screen_id;
   color screen_bc;
+  float initialSizeText = 16;
   
+  //Constructor of class Screen
   Screen(int screen_id, color screen_bc) 
   {
     this.screen_id = screen_id;
@@ -20,21 +22,26 @@ class Screen
     }
   }
   
-  void draw() {
-        if (currentScreen == screen_id) {
+  //Draw method for class Screen
+  void draw() 
+  {
+     if (currentScreen == screen_id) 
+     {
       background(screen_bc);
-      for (int i = 0; i<widgets.size(); i++) {
+      for (int i = 0; i<widgets.size(); i++)
+      {
         Widget aWidget = (Widget) widgets.get(i);
         aWidget.draw();
       }
-      text(screen_id, 100, 100);
-    }
-    if (currentScreen == 2) { // masha's code relocated
-
-//     background(0);
-     textFont(stdFont);
-
-
+      text(screen_id, 20, 30);
+     }
+     
+     
+     
+    //This block of code show the Search Engine (move to FilterSystem!) 
+    if (currentScreen == 2) 
+    { 
+      textFont(stdFont);
       int textPrY = 20; // Starting point of printing the flights - Y coordinate
     
       //counting the number of "pages" so all the fliets will fit in
@@ -42,7 +49,7 @@ class Screen
     
       text("Click to enter a page number ", 50, 50);
       text("between 1 - " + pages, 80, 70);
-      noStroke();
+      stroke(0);
       fill(255);
       rect(boxX, boxY, boxWidth, boxHeight, 10);
     
@@ -62,7 +69,12 @@ class Screen
       } 
     }
 
-    if (currentScreen == 3) { // Kevin graph
+
+
+
+
+    if (currentScreen == 3) // Kevin graph Bar Graph for 20 most popular airports (this one is the general one, I will create 4 more bar charts filtered depending on the time of day!)
+    { 
 //        background(0);
         textFont(stdFont);
         
@@ -74,10 +86,11 @@ class Screen
       
       int firstBarHeight = 0;
       
-      for (String airport: sortedDestinationFrequencies.keySet()) {
+      for (String airport: graph.sortedDestinationFrequencies.keySet()) 
+      {
         if (i == 20) break;
         String key = airport.toString();
-        Integer value = destinationFrequencies.get(airport);
+        Integer value = graph.destinationFrequencies.get(airport);
         int rectLeft = 250 + i*40;
         //int rectRight = rectLeft+50;
         int rectTop = base - 100 - value/100;
@@ -107,23 +120,22 @@ class Screen
       rect(190, 350 - 2, 10, 4);
       rect(190, 400 - 2, 10, 4);
       
-      text("30000", 150, 100);
+      text("30000", 150, 106);
       text("25000", 150, 150);
       text("20000", 150, 200);
       text("15000", 150, 250);
       text("10000", 150, 300);
       text("5000", 150, 350);
       text("0", 150, 400);
-
-    
-      text("frequency of destination airports", 500, 50);
       
-    
-        
+      textSize(40);
+      text("frequency of destination airports", 500, 50);
+      textSize(initialSizeText);
     }
   }
   
-  void addWidget(int x, int y, int width, int height, color widgetColor, String label) {
+  void addWidget(int x, int y, int width, int height, color widgetColor, String label) 
+  {
     widgets.add(new Widget(x, y, width, height, widgetColor, label));
   }
 }

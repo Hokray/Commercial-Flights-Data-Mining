@@ -1,4 +1,4 @@
-class Widget 
+class Widget //REVIEW CLASS WIDGET
 {
   int x_pos;
   int y_pos;
@@ -18,7 +18,7 @@ class Widget
     this.label = label;
   }
   
-  //Draw method
+  //Draw method for class Widget
   void draw() 
   {
     fill(bg_color);
@@ -26,8 +26,10 @@ class Widget
     text(label, x_pos, y_pos);
   }
   
-  boolean onWidget(int mX, int mY) {
-    if (mX>x_pos && mX < x_pos+width && mY >y_pos && mY <y_pos+height) {
+  boolean onWidget(int mX, int mY) 
+  {
+    if (mX>x_pos && mX < x_pos+width && mY >y_pos && mY <y_pos+height) 
+    {
       return true;
     }
     else return false;
