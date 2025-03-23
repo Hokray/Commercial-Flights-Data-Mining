@@ -7,21 +7,26 @@ import java.util.*;
 Table table;
 ArrayList<readingData> dataList = new ArrayList<>();
 PFont stdFont;
-Graphs graph;
+Graphs graphBarChartMain;
+Graphs graphBarChartFiltered1;
+Graphs graphBarChartFiltered2;
+FilterSystem generalSearch;
 Screen screenGraph;
 Screen screenSearch;
 Screen screenMain;
 int cntNumFl = 0; //Counting the number of flights in total
 int pages = 0;    //Pages to show the information
-
 String userInput = "";  // Stores the typed number
 boolean inputActive = true; // Controls if the input field is active
 int storedNumber = 0;  // Variable to store the final number entered by the user
 int boxX = 220;
+boolean firstHalf = true; //for FilteredBarChart!
 int boxY = 25;
 int boxWidth = 50;
 int boxHeight = 40;
 int currentScreen = 1;   // id if current screen (starts on screen 1 for now) 
+boolean showFilteredGraph = false; //for FilteredBarChart
+boolean showFilteredGraph2 = false;
 
 
 //setup method (only one call to setup the program!)
@@ -41,40 +46,21 @@ void setup()
     readingData dataProcessor = new readingData(row);
     dataList.add(dataProcessor);
   }
-    
-  //  String destination = dataProcessor.destinationAirport;
-    
-  //  Integer freq = graph.destinationFrequencies.get(destination);
-  //  if (freq == null) freq = 0;
-  //  freq++;
-  //  graph.destinationFrequencies.put(destination, freq);
-  //}
-  
-  //The ordered (by descending order) HashMap
-  //sortedDestinationFrequencies = sortByValue(destinationFrequencies);  
-  
-  // this block of code (for- each loop) print the 10 most visited airports [CAUSE ERROR]
-  //int i = 0;
-  //for (String airport : graph.sortedDestinationFrequencies.keySet())
-  //{
-  //  if (i == 10) break;
-  //  String key = airport.toString();
-  //  Integer value = graph.destinationFrequencies.get(airport);
-  //  System.out.println(key + " " + value);
-  //  ++i;
-  //}
-  
+   
   //print data in the terminal
   dataList.get(0).printData();
   
   
   //create the graphs
-  graph = new Graphs(); //bar chart (the only we have for now)
-  graph.loadGraphData(dataList); 
+  graphBarChartMain = new Graphs(); //bar chart (the only we have for now)
+  graphBarChartMain.loadGraphDataMainBarChart(dataList);
+  graphBarChartFiltered1 = new Graphs();
+  graphBarChartFiltered1.loadGraphDataFiltered(dataList, firstHalf);
+  graphBarChartFiltered2 = new Graphs();
+  graphBarChartFiltered2.loadGraphDataFiltered(dataList, !firstHalf);
   
-  
-  
-  
+  //Create the Search engine
+  generalSearch = new FilterSystem();
   
   // WE CREATE THE SCREENS AT THE END (for it to work properly!)
   // create the screens
@@ -99,22 +85,45 @@ void draw()
   {
     screenGraph.draw();
   }
+ 
 }
 
 
-//this Method accept input from the user(mouseClick) (MAINLY FOR WIDGET USE!)
+//this Method accept input from the user(mouseClick) (MAINLY FOR WIDGET USE!) //also, to change screens!
 void mousePressed() 
 {
   // Check if the mouse is inside the rectangle
-  if (mouseX > boxX && mouseX < boxX + boxWidth && mouseY > boxY && mouseY < boxY + boxHeight) {
+  if (mouseX > boxX && mouseX < boxX + boxWidth && mouseY > boxY && mouseY < boxY + boxHeight) 
+  {
     inputActive = true; // Activate input when clicked inside the box
-  } else {
+  } else
+  {
     inputActive = false; // Deactivate input if click is outside the box
   }
-  if (screenMain.widgets.get(0).onWidget(mouseX, mouseY) && currentScreen == 1) currentScreen = 3;
-  if (screenMain.widgets.get(1).onWidget(mouseX, mouseY) && currentScreen == 1) currentScreen = 2;
-  if (screenSearch.widgets.get(0).onWidget(mouseX, mouseY) && currentScreen == 2) currentScreen = 1;
-  if (screenGraph.widgets.get(0).onWidget(mouseX, mouseY) && currentScreen == 3) currentScreen = 1;
+  if (screenMain.widgets.get(0).onWidget(mouseX, mouseY) && currentScreen == 1) 
+  {
+    currentScreen = 3;
+  }
+  if (screenMain.widgets.get(1).onWidget(mouseX, mouseY) && currentScreen == 1)
+  {
+    currentScreen = 2;
+  }
+  if (screenSearch.widgets.get(0).onWidget(mouseX, mouseY) && currentScreen == 2)
+  {
+    currentScreen = 1;
+  }
+  if (screenGraph.widgets.get(0).onWidget(mouseX, mouseY) && currentScreen == 3)
+  {
+    currentScreen = 1;
+  }
+  if (screenGraph.widgets.get(1).onWidget(mouseX, mouseY) && currentScreen == 3)
+  {
+    showFilteredGraph = !showFilteredGraph;
+  }
+   if (screenGraph.widgets.get(2).onWidget(mouseX, mouseY) && currentScreen == 3)
+  {
+    showFilteredGraph2 = !showFilteredGraph2;
+  }
 }
 
 // This method receive Keyboard Input from the User (to search a flight!)

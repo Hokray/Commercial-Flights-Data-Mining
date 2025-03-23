@@ -1,4 +1,4 @@
-class Widget //REVIEW CLASS WIDGET
+class Widget //Class Widget is reviewed
 {
   int x_pos;
   int y_pos;
@@ -23,9 +23,11 @@ class Widget //REVIEW CLASS WIDGET
   {
     fill(bg_color);
     rect(x_pos, y_pos, width, height);
+    textSize(30);
     text(label, x_pos, y_pos);
   }
   
+  //this method checks if the mouse is inside the widget(to be able to press it!)
   boolean onWidget(int mX, int mY) 
   {
     if (mX>x_pos && mX < x_pos+width && mY >y_pos && mY <y_pos+height) 

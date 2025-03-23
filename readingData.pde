@@ -9,12 +9,14 @@ class readingData //IGNORE THIS CLASS FOR NOW (ONLY READ DATA/DONE!)
   String departureState;
   String arrivalState;
   String destinationAirport;
+  String date;
   int distanceTraveled;
   Table row;
   
   //Constructor of class readingData
   readingData(TableRow row)
   {
+    date = row.getString("FL_DATE");
     airline = row.getString("MKT_CARRIER");
     flNumber = row.getString("MKT_CARRIER_FL_NUM");
     flightDate = row.getString("FL_DATE");   // this is an example of how the searching system through rows works you give it the row you want to search through and it will print out its element 
