@@ -13,11 +13,6 @@ class Screen //REVIEW CLASS SCREEN
     this.screen_bc = screen_bc;
     widgets = new ArrayList(); //arraylist of widgets (buttons)
     //add buttons which changes the screen (**HERE YOU CAN ADD MORE WIDGETS**!)
-    if (screen_id == 1) //MENU SCREEN 
-    {
-      addWidget(250, 250, 150, 100, 255, "Graphs");
-      addWidget(750, 250, 150, 100, 255, "Search");
-    }
     if (screen_id == 2 || screen_id == 3) //Search and Graphs screen 
     {
       addWidget(1150, 30, 100, 50, 255, "Go Back");
@@ -56,10 +51,8 @@ class Screen //REVIEW CLASS SCREEN
 
     if (currentScreen == 3) // Kevin graph Bar Graph for 20 most popular destination airports (this one is the general one, I will create 4 more bar charts filtered depending on the time of day!)
     { 
-//        background(0);
-        textFont(stdFont);
         
-//      background(0);
+//    background(0);
       textFont(stdFont);
       
       int i = 0;
