@@ -1,9 +1,11 @@
 class MenuScreen extends ScreenGeneric {
+  Widget graphBtn;
+  Widget searchBtn;
   
   MenuScreen() {
     super(0);
-    addWidget(250, 250, 150, 100, 255, "Graphs");
-    addWidget(750, 250, 150, 100, 255, "Search");
+    graphBtn = addWidget(250, 250, 150, 100, 255, "Graphs");
+    searchBtn = addWidget(750, 250, 150, 100, 255, "Search");
   }
   
   void draw() {
@@ -13,11 +15,11 @@ class MenuScreen extends ScreenGeneric {
   }
   
   void mousePressed() {
-    if (widgets.get(0).onWidget(mouseX, mouseY)) 
+    if (graphBtn.onWidget(mouseX, mouseY)) 
     {
       currentScreen = 1;
     }
-    if (widgets.get(1).onWidget(mouseX, mouseY))
+    if (searchBtn.onWidget(mouseX, mouseY))
     {
       currentScreen = 2;
     }

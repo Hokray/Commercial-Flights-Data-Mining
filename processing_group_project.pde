@@ -8,6 +8,9 @@ Table table;
 ArrayList<readingData> dataList = new ArrayList<>();
 ArrayList<readingData> filteredList = new ArrayList<>();
 PFont stdFont;
+PFont headFont;
+final int stdFontSize = 18;
+final int headFontSize = 48;
 Graphs graphBarChartMain;
 Graphs graphBarChartFiltered1;
 Graphs graphBarChartFiltered2;
@@ -29,7 +32,7 @@ int currentScreen = 0;   // id if current screen (starts on screen 1 for now)
 boolean showFilteredGraph = false; //for FilteredBarChart
 boolean showFilteredGraph2 = false;
 
-ArrayList<Screen> screens;
+ArrayList<ScreenGeneric> screens;
 
 ScreenGeneric menuScreen;
 ScreenGeneric barGraphScreen;
@@ -39,6 +42,7 @@ void setup()
 {
   size(1280, 720);
   stdFont = loadFont("AgencyFB-Bold-18.vlw");
+  headFont = loadFont("AgencyFB-Bold-48.vlw");
 
   // Load the CSV file
   table = loadTable("flights_full.csv", "header");
@@ -68,13 +72,15 @@ void setup()
   
   // WE CREATE THE SCREENS AT THE END (for it to work properly!)
   // create the screens
-  screens = new ArrayList<Screen>();
   screenMain = new Screen(1, color(173,216, 230)); //Menu Screen
   screenSearch = new Screen(2, color(173,216, 230)); //Filter System Screen
   screenGraph = new Screen(3, color(173,216, 230)); //Graphs Screen
   
+  screens = new ArrayList<ScreenGeneric>();
   menuScreen = new MenuScreen();
   barGraphScreen = new BarGraphScreen();
+  screens.add(menuScreen);
+  screens.add(barGraphScreen);
 }
 
 
