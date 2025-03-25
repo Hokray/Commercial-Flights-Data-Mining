@@ -31,8 +31,8 @@ boolean showFilteredGraph2 = false;
 
 ArrayList<Screen> screens;
 
-MenuScreen menuScreen;
-BarGraphScreen barGraphScreen;
+ScreenGeneric menuScreen;
+ScreenGeneric barGraphScreen;
 
 //setup method (only one call to setup the program!)
 void setup()
