@@ -17,7 +17,6 @@ int cntNumFl = 0; //Counting the number of flights in total
 int storedNumber = 0;  // Variable to store the final number entered by the user
 boolean firstHalf = true; //for FilteredBarChart!
 
-
 final color defaultColor = color(173,216, 230);
 
 ArrayList<Screen> screens;
