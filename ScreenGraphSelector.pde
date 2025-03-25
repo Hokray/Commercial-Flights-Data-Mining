@@ -4,7 +4,7 @@ class ScreenGraphSelector extends Screen
   Widget barGraphSelectBtn;
   
   ScreenGraphSelector() {
-    super(ScreenId.GRAPH_SELECTOR);
+    super(ScreenId.GraphSelector);
     backBtn = addWidget(1150, 30, 100, 50, 255, "Go Back");
     barGraphSelectBtn = addWidget(400, 400, 300, 100, 255, "Bar Chart");
   }
@@ -20,11 +20,11 @@ class ScreenGraphSelector extends Screen
   {
     if (backBtn.onWidget(mouseX, mouseY))
     {
-      currentScreen = ScreenId.MENU;
+      currentScreen = ScreenId.Menu;
     }
     if (barGraphSelectBtn.onWidget(mouseX, mouseY))
     {
-      currentScreen = ScreenId.BAR_GRAPH;
+      currentScreen = ScreenId.BarGraph;
     }
   }
 }

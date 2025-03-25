@@ -3,7 +3,7 @@ class ScreenMenu extends Screen {
   Widget searchBtn;
   
   ScreenMenu() {
-    super(ScreenId.MENU);
+    super(ScreenId.Menu);
     graphBtn = addWidget(250, 250, 150, 100, 255, "Graphs");
     searchBtn = addWidget(750, 250, 150, 100, 255, "Search");
   }
@@ -17,11 +17,11 @@ class ScreenMenu extends Screen {
   void mousePressed() {
     if (graphBtn.onWidget(mouseX, mouseY)) 
     {
-      currentScreen = ScreenId.GRAPH_SELECTOR;
+      currentScreen = ScreenId.GraphSelector;
     }
     if (searchBtn.onWidget(mouseX, mouseY))
     {
-      currentScreen = ScreenId.FILTER;
+      currentScreen = ScreenId.Filter;
     }
   }
 }

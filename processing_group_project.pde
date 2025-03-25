@@ -22,7 +22,7 @@ int boxX = 220;
 int boxY = 25;
 int boxWidth = 50;
 int boxHeight = 40;
-ScreenId currentScreen = ScreenId.MENU;   // id if current screen (starts on screen 1 for now) 
+ScreenId currentScreen = ScreenId.Menu;   // id if current screen (starts on screen 1 for now) 
 boolean showFilteredGraph = false; //for FilteredBarChart
 boolean showFilteredGraph2 = false;
 final color defaultColor = color(173,216, 230);
@@ -30,10 +30,10 @@ final color defaultColor = color(173,216, 230);
 ArrayList<Screen> screens;
 
 enum ScreenId {
-  MENU (0),
-  FILTER (1),
-  GRAPH_SELECTOR (2),
-  BAR_GRAPH (21);
+  Menu (0),
+  Filter (1),
+  GraphSelector (2),
+  BarGraph (21);
   
   private int index;   
 

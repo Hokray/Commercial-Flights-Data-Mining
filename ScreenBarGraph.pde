@@ -4,7 +4,7 @@ class ScreenBarGraph extends Screen {
   Widget secondBtn;
   
   ScreenBarGraph() {
-    super(ScreenId.BAR_GRAPH);
+    super(ScreenId.BarGraph);
     backBtn = addWidget(1150, 30, 100, 50, 255, "Go Back");
     firstBtn = addWidget(200, 600, 300, 100, 255, "First Half Of the Month");
     secondBtn = addWidget(800, 600, 300, 100, 255, "Final Half Of the Month");
@@ -89,7 +89,7 @@ class ScreenBarGraph extends Screen {
   void mousePressed() {
     if (backBtn.onWidget(mouseX, mouseY))
     {
-      currentScreen = ScreenId.GRAPH_SELECTOR; //<>//
+      currentScreen = ScreenId.GraphSelector; //<>//
     }
     if (firstBtn.onWidget(mouseX, mouseY)) 
     {

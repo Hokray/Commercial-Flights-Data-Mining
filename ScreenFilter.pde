@@ -6,7 +6,7 @@ class ScreenFilter extends Screen
   //Constructor of class FilterSystem
   ScreenFilter()
   {
-    super(ScreenId.FILTER);
+    super(ScreenId.Filter);
     backBtn = addWidget(1150, 30, 100, 50, 255, "Go Back");
   }
   
@@ -58,7 +58,7 @@ class ScreenFilter extends Screen
   void mousePressed()
   {
     if (backBtn.onWidget(mouseX, mouseY)) {
-      currentScreen = ScreenId.MENU;
+      currentScreen = ScreenId.Menu;
     }
   }
 }
