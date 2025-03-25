@@ -1,11 +1,11 @@
 abstract class Screen {
-  int screenId;
+  ScreenId screenId;
   ArrayList<Widget> widgets;
   
   abstract void draw();
   abstract void mousePressed();
   
-  Screen(int screenId) {
+  Screen(ScreenId screenId) {
     this.screenId = screenId;
     this.widgets = new ArrayList<Widget>();
   }
@@ -25,7 +25,7 @@ abstract class Screen {
     }
   }
   
-  int getId() {
+  ScreenId getId() {
     return this.screenId;
   }
   

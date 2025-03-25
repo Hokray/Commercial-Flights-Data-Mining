@@ -22,12 +22,29 @@ int boxX = 220;
 int boxY = 25;
 int boxWidth = 50;
 int boxHeight = 40;
-int currentScreen = 0;   // id if current screen (starts on screen 1 for now) 
+ScreenId currentScreen = ScreenId.MENU;   // id if current screen (starts on screen 1 for now) 
 boolean showFilteredGraph = false; //for FilteredBarChart
 boolean showFilteredGraph2 = false;
 final color defaultColor = color(173,216, 230);
 
 ArrayList<Screen> screens;
+
+enum ScreenId {
+  MENU (0),
+  FILTER (1),
+  GRAPH_SELECTOR (2),
+  BAR_GRAPH (21);
+  
+  private int index;   
+
+  ScreenId(int index) {
+      this.index = index;
+  }
+
+  public int value() { 
+      return index; 
+  }
+}
 
 //setup method (only one call to setup the program!)
 void setup()
@@ -68,6 +85,7 @@ void setup()
   screens.add(new ScreenMenu());
   screens.add(new ScreenBarGraph());
   screens.add(new ScreenFilter());
+  screens.add(new ScreenGraphSelector());
 }
 
 
@@ -85,6 +103,7 @@ void mousePressed() {
   for (Screen screen : screens) {
     if (screen.screenId == currentScreen) {
       screen.mousePressed();
+      break;
     }
   }
 }

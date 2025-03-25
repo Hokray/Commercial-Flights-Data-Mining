@@ -6,7 +6,7 @@ class ScreenFilter extends Screen
   //Constructor of class FilterSystem
   ScreenFilter()
   {
-    super(2);
+    super(ScreenId.FILTER);
     backBtn = addWidget(1150, 30, 100, 50, 255, "Go Back");
   }
   
@@ -16,6 +16,7 @@ class ScreenFilter extends Screen
   {
     background(defaultColor);
     drawWidgets();
+    text(screenId.value(), 20, 30);
 
     textFont(stdFont);
     int textPrY = 20; // Starting point of printing the flights - Y coordinate
@@ -57,7 +58,7 @@ class ScreenFilter extends Screen
   void mousePressed()
   {
     if (backBtn.onWidget(mouseX, mouseY)) {
-      currentScreen = 0;
+      currentScreen = ScreenId.MENU;
     }
   }
 }
