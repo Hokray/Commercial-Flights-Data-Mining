@@ -9,7 +9,7 @@ class MenuScreen extends Screen {
   }
   
   void draw() {
-    background(0);
+    background(defaultColor);
     drawWidgets();
     text(screenId, 20, 30);
   }

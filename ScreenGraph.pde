@@ -11,7 +11,7 @@ class BarGraphScreen extends Screen {
   }
   
   void draw() {
-    background(0);
+    background(defaultColor);
     drawWidgets();
 
     textFont(stdFont);

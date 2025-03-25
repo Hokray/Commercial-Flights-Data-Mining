@@ -4,7 +4,6 @@ import java.util.*;
 //another good idea for implementation is that for the graphs, if the mouse is over one of the bar chart for example, it will show some stroke and on the bottom it will tell the full information?
 
 //GLOBAL VARIABLES DECLARATIONS
-Table table;
 ArrayList<FlightEntry> dataList = new ArrayList<>();
 ArrayList<FlightEntry> filteredList = new ArrayList<>();
 PFont stdFont;
@@ -27,6 +26,7 @@ int boxHeight = 40;
 int currentScreen = 0;   // id if current screen (starts on screen 1 for now) 
 boolean showFilteredGraph = false; //for FilteredBarChart
 boolean showFilteredGraph2 = false;
+final color defaultColor = color(173,216, 230);
 
 ArrayList<Screen> screens;
 
@@ -38,6 +38,7 @@ void setup()
   headFont = loadFont("AgencyFB-Bold-48.vlw");
 
   // Load the CSV file
+  Table table;
   table = loadTable("flights_full.csv", "header");
 
   cntNumFl = table.getRowCount();

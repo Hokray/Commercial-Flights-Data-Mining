@@ -13,7 +13,7 @@ class FilterScreen extends Screen
   //Draw method of class FilterSystem
   void draw()
   {
-    background(0);
+    background(defaultColor);
     drawWidgets();
 
     textFont(stdFont);
