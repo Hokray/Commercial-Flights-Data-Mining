@@ -5,8 +5,8 @@ import java.util.*;
 
 //GLOBAL VARIABLES DECLARATIONS
 Table table;
-ArrayList<readingData> dataList = new ArrayList<>();
-ArrayList<readingData> filteredList = new ArrayList<>();
+ArrayList<FlightEntry> dataList = new ArrayList<>();
+ArrayList<FlightEntry> filteredList = new ArrayList<>();
 PFont stdFont;
 PFont headFont;
 final int stdFontSize = 18;
@@ -14,10 +14,6 @@ final int headFontSize = 48;
 Graphs graphBarChartMain;
 Graphs graphBarChartFiltered1;
 Graphs graphBarChartFiltered2;
-FilterSystem generalSearch;
-Screen screenGraph;
-Screen screenSearch;
-Screen screenMain;
 int cntNumFl = 0; //Counting the number of flights in total
 int pages = 0;    //Pages to show the information
 String userInput = "";  // Stores the typed number
@@ -36,6 +32,7 @@ ArrayList<ScreenGeneric> screens;
 
 ScreenGeneric menuScreen;
 ScreenGeneric barGraphScreen;
+ScreenGeneric filterScreen;
 
 //setup method (only one call to setup the program!)
 void setup()
@@ -52,7 +49,7 @@ void setup()
 
   for (TableRow row : table.rows())
   {
-    readingData dataProcessor = new readingData(row);
+    FlightEntry dataProcessor = new FlightEntry(row);
     dataList.add(dataProcessor);
   }
    
@@ -68,13 +65,10 @@ void setup()
   graphBarChartFiltered2.loadGraphDataFiltered(dataList, !firstHalf);
   
   //Create the Search engine
-  generalSearch = new FilterSystem();
+  filterScreen = new FilterScreen();
   
   // WE CREATE THE SCREENS AT THE END (for it to work properly!)
   // create the screens
-  screenMain = new Screen(1, color(173,216, 230)); //Menu Screen
-  screenSearch = new Screen(2, color(173,216, 230)); //Filter System Screen
-  screenGraph = new Screen(3, color(173,216, 230)); //Graphs Screen
   
   screens = new ArrayList<ScreenGeneric>();
   menuScreen = new MenuScreen();
@@ -95,10 +89,7 @@ void draw()
     barGraphScreen.draw();
     break;
   case 2:
-    screenSearch.draw();
-    break;
-  case 3:
-    screenGraph.draw();
+    filterScreen.draw();
     break;
   }
 }
@@ -115,36 +106,9 @@ void mousePressed()
     barGraphScreen.mousePressed();
     break;
   case 2:
-    screenSearch.draw();
-    break;
-  case 3:
-    screenGraph.draw();
+    filterScreen.mousePressed();
     break;
   }
-  //if (screenMain.widgets.get(0).onWidget(mouseX, mouseY) && currentScreen == 1) 
-  //{
-  //  currentScreen = 3;
-  //}
-  //if (screenMain.widgets.get(1).onWidget(mouseX, mouseY) && currentScreen == 1)
-  //{
-  //  currentScreen = 2;
-  //}
-  //if (screenSearch.widgets.get(0).onWidget(mouseX, mouseY) && currentScreen == 2)
-  //{
-  //  currentScreen = 1;
-  //}
-  //if (screenGraph.widgets.get(0).onWidget(mouseX, mouseY) && currentScreen == 3)
-  //{
-  //  currentScreen = 1;
-  //}
-  //if (screenGraph.widgets.get(1).onWidget(mouseX, mouseY) && currentScreen == 3)
-  //{
-  //  showFilteredGraph = !showFilteredGraph;
-  //}
-  // if (screenGraph.widgets.get(2).onWidget(mouseX, mouseY) && currentScreen == 3)
-  //{
-  //  showFilteredGraph2 = !showFilteredGraph2;
-  //}
 }
 
 // This method receive Keyboard Input from the User (to search a flight!)

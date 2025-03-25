@@ -17,9 +17,9 @@ class Graphs
   }
   
   //this method load the Data for the Graph (mainBarChart-DEST/Frequencies)
-  void loadGraphDataMainBarChart(ArrayList<readingData> dataList) 
+  void loadGraphDataMainBarChart(ArrayList<FlightEntry> dataList) 
   {
-        for (readingData dataProcessor : dataList) 
+        for (FlightEntry dataProcessor : dataList) 
         {
             String destination = dataProcessor.destinationAirport;
             Integer freq = destinationFrequencies.get(destination);
@@ -34,9 +34,9 @@ class Graphs
     }
     
   //this method load the data for the Filtered Bar Chart(FILTERED BY: first half of month/ final half of month)
-  void loadGraphDataFiltered(ArrayList<readingData> dataList, boolean firstHalf)  
+  void loadGraphDataFiltered(ArrayList<FlightEntry> dataList, boolean firstHalf)  
   {
-        for (readingData dataProcessor : dataList) 
+        for (FlightEntry dataProcessor : dataList) 
         {
             String date = dataProcessor.date;
             String strDate = date.split("/")[1];

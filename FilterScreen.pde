@@ -1,0 +1,62 @@
+class FilterScreen extends ScreenGeneric
+{
+  Widget backBtn;
+  
+  //Constructor of class FilterSystem
+  FilterScreen()
+  {
+    super(2);
+    backBtn = addWidget(1150, 30, 100, 50, 255, "Go Back");
+  }
+  
+  
+  //Draw method of class FilterSystem
+  void draw()
+  {
+    background(0);
+    drawWidgets();
+
+    textFont(stdFont);
+    int textPrY = 20; // Starting point of printing the flights - Y coordinate
+  
+    //counting the number of "pages" so all the fliets will fit in
+    int pages = int(cntNumFl/20);
+  
+    text("Click to enter a page number ", 50, 50);
+    text("between 1 - " + pages, 80, 70);
+    stroke(0);
+    fill(255);
+    rect(boxX, boxY, boxWidth, boxHeight, 10);
+    
+    // Displaing input text
+    fill(0);
+    text(userInput, boxX + 15, boxY + 27);
+    
+    fill(255);
+    text("Number entered: " + storedNumber, 50, boxY + 27 + 35);
+    
+    text("Click to enter a departure airport code", 50, 50+70);
+    stroke(0);
+    fill(255);
+    rect(boxX, boxY+50+70, boxWidth, boxHeight, 10);
+  
+  
+    if (storedNumber >= 1 && storedNumber <= pages) 
+    {
+      for (int i = (storedNumber - 1) * 20; i < (storedNumber - 1) * 20+ 20; i++)
+      {
+        FlightEntry data = dataList.get(i);
+        text(i+1 +")  "+ data.airline + " " + data.flNumber + ". Departing " + data.departureState + " and arriving at " + data.arrivalState, 400, textPrY);
+        textPrY += 35;
+      }
+    }    
+  }
+ 
+   
+  void mousePressed()
+  {
+    if (backBtn.onWidget(mouseX, mouseY)) { //<>//
+      currentScreen = 0;
+    }
+  }
+}

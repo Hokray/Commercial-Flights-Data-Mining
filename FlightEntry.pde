@@ -1,4 +1,4 @@
-class readingData //IGNORE THIS CLASS FOR NOW (ONLY READ DATA/DONE!)
+class FlightEntry //IGNORE THIS CLASS FOR NOW (ONLY READ DATA/DONE!)
 { 
   // this class should read the data from a csv file and store each line in a separate
   //class the seperate instances of the class can be done in the main 
@@ -14,7 +14,7 @@ class readingData //IGNORE THIS CLASS FOR NOW (ONLY READ DATA/DONE!)
   Table row;
   
   //Constructor of class readingData
-  readingData(TableRow row)
+  FlightEntry(TableRow row)
   {
     date = row.getString("FL_DATE");
     airline = row.getString("MKT_CARRIER");
