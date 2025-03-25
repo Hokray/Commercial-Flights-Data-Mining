@@ -3,6 +3,14 @@ class ScreenFilter extends Screen
   Widget backBtn;
   int pages = 0;    //Pages to show the informatiton
   
+  int boxX = 220;
+  int boxY = 25;
+  int boxWidth = 50;
+  int boxHeight = 40;
+  
+  boolean inputActive = true; // Controls if the input field is active
+  String userInput = "";  // Stores the typed number
+  
   //Constructor of class FilterSystem
   ScreenFilter()
   {
@@ -61,4 +69,32 @@ class ScreenFilter extends Screen
       currentScreen = ScreenId.Menu;
     }
   }
+  
+  void keyPressed() 
+  {
+    if (inputActive) 
+    {
+      // Only allow numeric characters (0-9)
+      if (key >= '0' && key <= '9') 
+      {
+        userInput += key; // Add the character to the user input
+      }
+      // Backspace removes the last character
+      else if (key == BACKSPACE && userInput.length() > 0)
+      {
+        userInput = userInput.substring(0, userInput.length() - 1); // Remove last character
+      }
+      // When Enter is pressed, store the input number
+      else if (key == ENTER || key == RETURN) 
+      {
+        if (userInput.length() > 0) 
+        {
+          storedNumber = int(userInput); // Convert the string to an integer
+          userInput = ""; // Clear the input field after storing the number
+        }
+      }
+    }
+  }
+  
+  
 }

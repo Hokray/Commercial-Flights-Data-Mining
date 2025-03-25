@@ -5,6 +5,8 @@ abstract class Screen {
   abstract void draw();
   abstract void mousePressed();
   
+  void keyPressed() {} 
+  
   Screen(ScreenId screenId) {
     this.screenId = screenId;
     this.widgets = new ArrayList<Widget>();

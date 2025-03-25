@@ -3,6 +3,9 @@ class ScreenBarGraph extends Screen {
   Widget firstBtn;
   Widget secondBtn;
   
+  boolean showFilteredGraph = false; //for FilteredBarChart
+  boolean showFilteredGraph2 = false;
+  
   ScreenBarGraph() {
     super(ScreenId.BarGraph);
     backBtn = addWidget(1150, 30, 100, 50, 255, "Go Back");

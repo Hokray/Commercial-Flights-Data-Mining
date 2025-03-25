@@ -14,20 +14,14 @@ Graphs graphBarChartMain;
 Graphs graphBarChartFiltered1;
 Graphs graphBarChartFiltered2;
 int cntNumFl = 0; //Counting the number of flights in total
-String userInput = "";  // Stores the typed number
 int storedNumber = 0;  // Variable to store the final number entered by the user
 boolean firstHalf = true; //for FilteredBarChart!
-boolean inputActive = true; // Controls if the input field is active
-int boxX = 220;
-int boxY = 25;
-int boxWidth = 50;
-int boxHeight = 40;
-ScreenId currentScreen = ScreenId.Menu;   // id if current screen (starts on screen 1 for now) 
-boolean showFilteredGraph = false; //for FilteredBarChart
-boolean showFilteredGraph2 = false;
+
+
 final color defaultColor = color(173,216, 230);
 
 ArrayList<Screen> screens;
+ScreenId currentScreen = ScreenId.Menu;   // id if current screen (starts on screen 1 for now) 
 
 enum ScreenId {
   Menu (0),
@@ -111,26 +105,10 @@ void mousePressed() {
 // This method receive Keyboard Input from the User (to search a flight!)
 void keyPressed() 
 {
-  if (inputActive) 
-  {
-    // Only allow numeric characters (0-9)
-    if (key >= '0' && key <= '9') 
-    {
-      userInput += key; // Add the character to the user input
-    }
-    // Backspace removes the last character
-    else if (key == BACKSPACE && userInput.length() > 0)
-    {
-      userInput = userInput.substring(0, userInput.length() - 1); // Remove last character
-    }
-    // When Enter is pressed, store the input number
-    else if (key == ENTER || key == RETURN) 
-    {
-      if (userInput.length() > 0) 
-      {
-        storedNumber = int(userInput); // Convert the string to an integer
-        userInput = ""; // Clear the input field after storing the number
-      }
+  for (Screen screen : screens) {
+    if (screen.screenId == currentScreen) {
+      screen.keyPressed();
+      break;
     }
   }
 }
