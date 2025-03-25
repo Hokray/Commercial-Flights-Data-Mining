@@ -1,4 +1,4 @@
-class Widget 
+class Widget //Class Widget is reviewed
 {
   int x_pos;
   int y_pos;
@@ -18,16 +18,20 @@ class Widget
     this.label = label;
   }
   
-  //Draw method
+  //Draw method for class Widget
   void draw() 
   {
     fill(bg_color);
     rect(x_pos, y_pos, width, height);
+    textSize(30);
     text(label, x_pos, y_pos);
   }
   
-  boolean onWidget(int mX, int mY) {
-    if (mX>x_pos && mX < x_pos+width && mY >y_pos && mY <y_pos+height) {
+  //this method checks if the mouse is inside the widget(to be able to press it!)
+  boolean onWidget(int mX, int mY) 
+  {
+    if (mX>x_pos && mX < x_pos+width && mY >y_pos && mY <y_pos+height) 
+    {
       return true;
     }
     else return false;
