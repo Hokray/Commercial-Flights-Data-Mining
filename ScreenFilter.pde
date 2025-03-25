@@ -1,9 +1,10 @@
-class FilterScreen extends Screen
+class ScreenFilter extends Screen
 {
   Widget backBtn;
+  int pages = 0;    //Pages to show the informatiton
   
   //Constructor of class FilterSystem
-  FilterScreen()
+  ScreenFilter()
   {
     super(2);
     backBtn = addWidget(1150, 30, 100, 50, 255, "Go Back");

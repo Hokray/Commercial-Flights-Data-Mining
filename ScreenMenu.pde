@@ -1,8 +1,8 @@
-class MenuScreen extends Screen {
+class ScreenMenu extends Screen {
   Widget graphBtn;
   Widget searchBtn;
   
-  MenuScreen() {
+  ScreenMenu() {
     super(0);
     graphBtn = addWidget(250, 250, 150, 100, 255, "Graphs");
     searchBtn = addWidget(750, 250, 150, 100, 255, "Search");

@@ -14,7 +14,6 @@ Graphs graphBarChartMain;
 Graphs graphBarChartFiltered1;
 Graphs graphBarChartFiltered2;
 int cntNumFl = 0; //Counting the number of flights in total
-int pages = 0;    //Pages to show the informatiton
 String userInput = "";  // Stores the typed number
 int storedNumber = 0;  // Variable to store the final number entered by the user
 boolean firstHalf = true; //for FilteredBarChart!
@@ -66,9 +65,9 @@ void setup()
   // WE CREATE THE SCREENS AT THE END (for it to work properly!)
   // create the screens
   screens = new ArrayList<Screen>();
-  screens.add(new MenuScreen());
-  screens.add(new BarGraphScreen());
-  screens.add(new FilterScreen());
+  screens.add(new ScreenMenu());
+  screens.add(new ScreenBarGraph());
+  screens.add(new ScreenFilter());
 }
 
 

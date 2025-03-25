@@ -1,9 +1,9 @@
-class BarGraphScreen extends Screen {
+class ScreenBarGraph extends Screen {
   Widget backBtn;
   Widget firstBtn;
   Widget secondBtn;
   
-  BarGraphScreen() {
+  ScreenBarGraph() {
     super(1);
     backBtn = addWidget(1150, 30, 100, 50, 255, "Go Back");
     firstBtn = addWidget(200, 600, 300, 100, 255, "First Half Of the Month");
