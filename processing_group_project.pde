@@ -15,7 +15,7 @@ Graphs graphBarChartMain;
 Graphs graphBarChartFiltered1;
 Graphs graphBarChartFiltered2;
 int cntNumFl = 0; //Counting the number of flights in total
-int pages = 0;    //Pages to show the information
+int pages = 0;    //Pages to show the informatiton
 String userInput = "";  // Stores the typed number
 int storedNumber = 0;  // Variable to store the final number entered by the user
 boolean firstHalf = true; //for FilteredBarChart!
@@ -28,11 +28,7 @@ int currentScreen = 0;   // id if current screen (starts on screen 1 for now)
 boolean showFilteredGraph = false; //for FilteredBarChart
 boolean showFilteredGraph2 = false;
 
-ArrayList<ScreenGeneric> screens;
-
-ScreenGeneric menuScreen;
-ScreenGeneric barGraphScreen;
-ScreenGeneric filterScreen;
+ArrayList<Screen> screens;
 
 //setup method (only one call to setup the program!)
 void setup()
@@ -65,49 +61,31 @@ void setup()
   graphBarChartFiltered2.loadGraphDataFiltered(dataList, !firstHalf);
   
   //Create the Search engine
-  filterScreen = new FilterScreen();
   
   // WE CREATE THE SCREENS AT THE END (for it to work properly!)
   // create the screens
-  
-  screens = new ArrayList<ScreenGeneric>();
-  menuScreen = new MenuScreen();
-  barGraphScreen = new BarGraphScreen();
-  screens.add(menuScreen);
-  screens.add(barGraphScreen);
+  screens = new ArrayList<Screen>();
+  screens.add(new MenuScreen());
+  screens.add(new BarGraphScreen());
+  screens.add(new FilterScreen());
 }
 
 
 //MAIN DRAW
-void draw()
-{
-  switch (currentScreen) {
-  case 0:
-    menuScreen.draw();
-    break;
-  case 1:
-    barGraphScreen.draw();
-    break;
-  case 2:
-    filterScreen.draw();
-    break;
+void draw() {
+  for (Screen screen : screens) {
+    if (screen.screenId == currentScreen) {
+      screen.draw();
+    }
   }
 }
 
-
 //this Method accept input from the user(mouseClick) (MAINLY FOR WIDGET USE!) //also, to change screens!
-void mousePressed() 
-{
-   switch (currentScreen) {
-  case 0:
-    menuScreen.mousePressed();
-    break;
-  case 1:
-    barGraphScreen.mousePressed();
-    break;
-  case 2:
-    filterScreen.mousePressed();
-    break;
+void mousePressed() {
+  for (Screen screen : screens) {
+    if (screen.screenId == currentScreen) {
+      screen.mousePressed();
+    }
   }
 }
 

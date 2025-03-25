@@ -1,4 +1,4 @@
-class FilterScreen extends ScreenGeneric
+class FilterScreen extends Screen
 {
   Widget backBtn;
   
@@ -55,7 +55,7 @@ class FilterScreen extends ScreenGeneric
    
   void mousePressed()
   {
-    if (backBtn.onWidget(mouseX, mouseY)) { //<>//
+    if (backBtn.onWidget(mouseX, mouseY)) {
       currentScreen = 0;
     }
   }

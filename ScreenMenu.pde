@@ -1,4 +1,4 @@
-class MenuScreen extends ScreenGeneric {
+class MenuScreen extends Screen {
   Widget graphBtn;
   Widget searchBtn;
   

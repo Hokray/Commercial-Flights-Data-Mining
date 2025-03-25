@@ -1,4 +1,4 @@
-class BarGraphScreen extends ScreenGeneric {
+class BarGraphScreen extends Screen {
   Widget backBtn;
   Widget firstBtn;
   Widget secondBtn;

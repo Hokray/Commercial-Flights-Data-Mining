@@ -1,11 +1,11 @@
-abstract class ScreenGeneric {
+abstract class Screen {
   int screenId;
   ArrayList<Widget> widgets;
   
   abstract void draw();
   abstract void mousePressed();
   
-  ScreenGeneric(int screenId) {
+  Screen(int screenId) {
     this.screenId = screenId;
     this.widgets = new ArrayList<Widget>();
   }
