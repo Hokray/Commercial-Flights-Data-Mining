@@ -21,20 +21,24 @@ class ScreenBarGraph extends Screen {
     textFont(stdFont);
     textSize(stdFontSize);
     
-    Graphs activeGraph = graphBarChartMain;
+    Graphs activeGraph = graphBarChart;
     String title = "frequency of destination airports";
     int titleX = 400;
     
     if (showFilteredGraph) {
-      activeGraph = graphBarChartFiltered1;
+      activeGraph.loadGraphDataFiltered(dataList, true);
       title = "frequency of destination airports (FILTERED FIRST HALF OF MONTH!)";
       titleX = 150;
     }
     
-    if (showFilteredGraph2) {
-      activeGraph = graphBarChartFiltered2;
+    else if (showFilteredGraph2) {
+      activeGraph.loadGraphDataFiltered(dataList, false);
       title = "frequency of destination airports (FILTERED FINAL HALF OF MONTH!)";
       titleX = 150;
+    }
+    
+    else {
+      activeGraph.loadGraphDataMainBarChart(dataList);
     }
     
     int i = 0;

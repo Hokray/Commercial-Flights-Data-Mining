@@ -19,6 +19,7 @@ class Graphs
   //this method load the Data for the Graph (mainBarChart-DEST/Frequencies)
   void loadGraphDataMainBarChart(ArrayList<FlightEntry> dataList) 
   {
+        destinationFrequencies = new HashMap();
         for (FlightEntry dataProcessor : dataList) 
         {
             String destination = dataProcessor.destinationAirport;
@@ -36,6 +37,7 @@ class Graphs
   //this method load the data for the Filtered Bar Chart(FILTERED BY: first half of month/ final half of month)
   void loadGraphDataFiltered(ArrayList<FlightEntry> dataList, boolean firstHalf)  
   {
+        destinationFrequencies = new HashMap();
         for (FlightEntry dataProcessor : dataList) 
         {
             String date = dataProcessor.date;

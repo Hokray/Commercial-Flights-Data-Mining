@@ -10,11 +10,9 @@ PFont stdFont;
 PFont headFont;
 final int stdFontSize = 18;
 final int headFontSize = 48;
-Graphs graphBarChartMain;
-Graphs graphBarChartFiltered1;
-Graphs graphBarChartFiltered2;
+Graphs graphBarChart;
 int cntNumFl = 0; //Counting the number of flights in total
-boolean firstHalf = true; //for FilteredBarChart!
+int storedNumber = 0;  // Variable to store the final number entered by the user
 
 final color defaultColor = color(173,216, 230);
 
@@ -62,12 +60,8 @@ void setup()
   dataList.get(0).printData();
   
   //create the graphs
-  graphBarChartMain = new Graphs(); //bar chart (the only we have for now)
-  graphBarChartMain.loadGraphDataMainBarChart(dataList);
-  graphBarChartFiltered1 = new Graphs();
-  graphBarChartFiltered1.loadGraphDataFiltered(dataList, firstHalf);
-  graphBarChartFiltered2 = new Graphs();
-  graphBarChartFiltered2.loadGraphDataFiltered(dataList, !firstHalf);
+  graphBarChart = new Graphs(); //bar chart (the only we have for now)
+  graphBarChart.loadGraphDataMainBarChart(dataList);
   
   //Create the Search engine
   
