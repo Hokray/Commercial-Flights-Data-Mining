@@ -10,7 +10,6 @@ PFont stdFont;
 PFont headFont;
 final int stdFontSize = 18;
 final int headFontSize = 48;
-Graphs graphBarChart;
 int cntNumFl = 0; //Counting the number of flights in total
 int storedNumber = 0;  // Variable to store the final number entered by the user
 
@@ -55,13 +54,11 @@ void setup()
     FlightEntry dataProcessor = new FlightEntry(row);
     dataList.add(dataProcessor);
   }
+  
+  filteredList = new ArrayList(dataList); // Copy dataList to filteredList (We can filter this down in the Filter screen).
    
   //print data in the terminal
   dataList.get(0).printData();
-  
-  //create the graphs
-  graphBarChart = new Graphs(); //bar chart (the only we have for now)
-  graphBarChart.loadGraphDataMainBarChart(dataList);
   
   //Create the Search engine
   
@@ -96,11 +93,19 @@ void mousePressed() {
 }
 
 // This method receive Keyboard Input from the User (to search a flight!)
-void keyPressed() 
-{
+void keyPressed() {
   for (Screen screen : screens) {
     if (screen.screenId == currentScreen) {
       screen.keyPressed();
+      break;
+    }
+  }
+}
+
+void screenInit() {
+  for (Screen screen : screens) {
+    if (screen.screenId == currentScreen) {
+      screen.init();
       break;
     }
   }

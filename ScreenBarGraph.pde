@@ -5,12 +5,23 @@ class ScreenBarGraph extends Screen {
   
   boolean showFilteredGraph = false; //for FilteredBarChart
   boolean showFilteredGraph2 = false;
-  
+  Graphs graph = new Graphs();
+
   ScreenBarGraph() {
     super(ScreenId.BarGraph);
     backBtn = addWidget(1150, 30, 100, 50, 255, "Go Back");
     firstBtn = addWidget(200, 600, 300, 100, 255, "First Half Of the Month");
     secondBtn = addWidget(800, 600, 300, 100, 255, "Final Half Of the Month");
+  }
+  
+  void init() {
+    if (showFilteredGraph)
+      graph.loadGraphDataFiltered(filteredList, true);
+    else if (showFilteredGraph2)
+      graph.loadGraphDataFiltered(filteredList, false);
+    else
+      graph.loadGraphDataMainBarChart(filteredList);
+
   }
   
   void draw() {
@@ -21,24 +32,20 @@ class ScreenBarGraph extends Screen {
     textFont(stdFont);
     textSize(stdFontSize);
     
-    Graphs activeGraph = graphBarChart;
     String title = "frequency of destination airports";
     int titleX = 400;
     
     if (showFilteredGraph) {
-      activeGraph.loadGraphDataFiltered(dataList, true);
       title = "frequency of destination airports (FILTERED FIRST HALF OF MONTH!)";
       titleX = 150;
     }
     
     else if (showFilteredGraph2) {
-      activeGraph.loadGraphDataFiltered(dataList, false);
       title = "frequency of destination airports (FILTERED FINAL HALF OF MONTH!)";
       titleX = 150;
     }
     
     else {
-      activeGraph.loadGraphDataMainBarChart(dataList);
     }
     
     int i = 0;
@@ -46,11 +53,11 @@ class ScreenBarGraph extends Screen {
     
     int firstBarHeight = 0;
     
-    for (String airport: activeGraph.sortedDestinationFrequencies.keySet()) 
+    for (String airport: graph.sortedDestinationFrequencies.keySet()) 
     {
       if (i == 20) break;
       String key = airport.toString();
-      Integer value = activeGraph.destinationFrequencies.get(airport);
+      Integer value = graph.destinationFrequencies.get(airport);
       int rectLeft = 250 + i*40;
       //int rectRight = rectLeft+50;
       int rectTop = base - 100 - value/100;
@@ -89,7 +96,7 @@ class ScreenBarGraph extends Screen {
     text("0", 150, 400);
     
     textFont(headFont);
-    textSize(headFontSize);
+    textSize(headFontSize); //<>//
     text(title, titleX, 50);
   }
   
@@ -104,6 +111,7 @@ class ScreenBarGraph extends Screen {
       showFilteredGraph2 = false;
       backBtn.toggle();
       secondBtn.toggle();
+      init();
     }
     if (secondBtn.onWidget(mouseX, mouseY))
     {
@@ -111,6 +119,7 @@ class ScreenBarGraph extends Screen {
       showFilteredGraph2 = !showFilteredGraph2;
       backBtn.toggle();
       firstBtn.toggle();
+      init();
     }
   }
 }

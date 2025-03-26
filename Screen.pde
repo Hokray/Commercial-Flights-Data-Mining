@@ -4,8 +4,8 @@ abstract class Screen {
   
   abstract void draw();
   abstract void mousePressed();
-  
   void keyPressed() {} 
+  void init() {}
   
   Screen(ScreenId screenId) {
     this.screenId = screenId;

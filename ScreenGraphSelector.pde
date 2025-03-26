@@ -25,6 +25,7 @@ class ScreenGraphSelector extends Screen
     if (barGraphSelectBtn.onWidget(mouseX, mouseY))
     {
       currentScreen = ScreenId.BarGraph;
+      screenInit();
     }
   }
 }
