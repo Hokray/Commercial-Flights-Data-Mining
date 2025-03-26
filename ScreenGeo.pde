@@ -77,7 +77,6 @@ class ScreenGeo extends Screen {
 
   void draw() {
     background(defaultColor);
-    textSize(17);
     
     drawWidgets();
 
@@ -104,7 +103,8 @@ class ScreenGeo extends Screen {
         FlightEntry data = dataList.get(pri);
         //println(pri + ") Looking for: " + flight.start.name + " " + flight.end.name + " | from table : " +data.originStateABR + " " +data.destStateABR);
         if (data.originStateABR.equals(flight.start.name) && data.destStateABR.equals(flight.end.name) && counter <= 14) {
-          text(data.flightDate + " from " + data.departureState + " to " + data.arrivalState, 820, textPrYGeo);
+          textSize(16);
+          text(data.flNumber + ") " + data.flightDate + " from " + data.departureState + " to " + data.arrivalState, 820, textPrYGeo);
           textPrYGeo += 25;
           counter ++;
         }
