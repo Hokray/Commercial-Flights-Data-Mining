@@ -1,6 +1,7 @@
 class ScreenFilter extends Screen
 {
   Widget backBtn;
+  Widget geoBtn;
   int pages = 0;    //Pages to show the informatiton
   int boxX = 220;
   int boxY = 25;
@@ -18,6 +19,7 @@ class ScreenFilter extends Screen
   {
     super(ScreenId.Filter);
     backBtn = addWidget(1150, 30, 100, 50, 255, "Go Back");
+    geoBtn = addWidget(1150, 30+100, 100, 50, 255, "Geo");
     pageInput = new TextInput(boxX, boxY, boxWidth, boxHeight, #FFFFFF, true);
     depAptInput = new TextInput(boxX, boxY + 100, boxWidth, boxHeight, #FFFFFF, false);
   }
@@ -71,6 +73,10 @@ class ScreenFilter extends Screen
   {
     if (backBtn.onWidget(mouseX, mouseY)) {
       currentScreen = ScreenId.Menu;
+    }
+    
+    if (geoBtn.onWidget(mouseX, mouseY)) {
+      currentScreen = ScreenId.Geo;
     }
     
     pageInput.setActive(pageInput.onWidget(mouseX, mouseY)); // Set pageInput active if moused over.

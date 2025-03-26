@@ -1,4 +1,4 @@
-class GeoFilter {
+class ScreenGeo extends Screen {
   PImage map;
   ArrayList<State> states;
   ArrayList<Flight> flights;
@@ -7,7 +7,8 @@ class GeoFilter {
   boolean printedOnce;
 
   // Constructor automatically initializes the map and states
-  GeoFilter() {
+  ScreenGeo() {
+    super(ScreenId.Geo);
     map = loadImage("america_map.gif"); // Load the map image
     states = new ArrayList<State>();
     //flight = null;
@@ -71,6 +72,7 @@ class GeoFilter {
   }
 
   void draw() {
+    background(defaultColor);
     textSize(17);
 
     //background(255);
@@ -108,7 +110,7 @@ class GeoFilter {
   }
 
 
-  void mousePressedGeo() {
+  void mousePressed() {
     for (State state : states) {
       if (dist(mouseX, mouseY, state.x, state.y) < 10) {
         if (firstState == null) {

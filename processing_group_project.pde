@@ -21,6 +21,7 @@ ScreenId currentScreen = ScreenId.Menu;   // id if current screen (starts on scr
 enum ScreenId {
   Menu (0),
   Filter (1),
+  Geo (11),
   GraphSelector (2),
   BarGraph (21);
   
@@ -68,6 +69,7 @@ void setup()
   screens.add(new ScreenMenu());
   screens.add(new ScreenBarGraph());
   screens.add(new ScreenFilter());
+  screens.add(new ScreenGeo());
   screens.add(new ScreenGraphSelector());
 }
 
