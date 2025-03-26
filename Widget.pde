@@ -25,8 +25,9 @@ class Widget //Class Widget is reviewed
     if (!active) return;
     fill(bg_color);
     rect(x_pos, y_pos, width, height);
-    textSize(30);
-    text(label, x_pos, y_pos);
+    textSize(20);
+    fill (0);
+    text(label, x_pos + 10, y_pos + height/2);
   }
   
   //this method checks if the mouse is inside the widget(to be able to press it!)
