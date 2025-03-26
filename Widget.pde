@@ -1,4 +1,4 @@
-class Widget 
+class Widget //Class Widget is reviewed
 {
   int x_pos;
   int y_pos;
@@ -6,6 +6,7 @@ class Widget
   int height;
   color bg_color;
   String label;
+  boolean active = true;
 
   //Constructor of class Widget
   Widget(int x_pos, int y_pos, int width, int height, color bg_color, String label)
@@ -18,18 +19,41 @@ class Widget
     this.label = label;
   }
   
-  //Draw method
+  //Draw method for class Widget
   void draw() 
   {
+    if (!active) return;
     fill(bg_color);
     rect(x_pos, y_pos, width, height);
-    text(label, x_pos, y_pos);
+    textSize(20);
+    fill (0);
+    text(label, x_pos + 10, y_pos + height/2);
   }
   
-  boolean onWidget(int mX, int mY) {
-    if (mX>x_pos && mX < x_pos+width && mY >y_pos && mY <y_pos+height) {
+  //this method checks if the mouse is inside the widget(to be able to press it!)
+  boolean onWidget(int mX, int mY) 
+  {
+    if (!active) return false;
+    if (mX>x_pos && mX < x_pos+width && mY >y_pos && mY <y_pos+height) 
+    {
       return true;
     }
     else return false;
+  }
+  
+  void setActive(boolean a) {
+    this.active = a;
+  }
+  
+  void disable() {
+    setActive(false);
+  }
+  
+  void enable() {
+    setActive(true);
+  }
+  
+  void toggle() {
+    setActive(!active);
   }
 }
