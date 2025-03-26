@@ -5,6 +5,8 @@ class ScreenGeo extends Screen {
   State firstState = null;
   Flight flight;
   boolean printedOnce;
+  
+  Widget backBtn;
 
   // Constructor automatically initializes the map and states
   ScreenGeo() {
@@ -16,6 +18,8 @@ class ScreenGeo extends Screen {
 
     // Define cities with manual screen coordinates
     addStates();
+    
+    backBtn = addWidget(1150, 30, 100, 50, 255, "Go Back");
   }
 
   void addStates() {
@@ -74,6 +78,8 @@ class ScreenGeo extends Screen {
   void draw() {
     background(defaultColor);
     textSize(17);
+    
+    drawWidgets();
 
     //background(255);
     image(map, 0, 0, 800, 500);
@@ -92,25 +98,26 @@ class ScreenGeo extends Screen {
       line(flight.start.x, flight.start.y, flight.end.x, flight.end.y);
       text ("15 Earliest flights from " + flight.start.name + " to " + flight.end.name, 850, 30);
 
-      if (printedOnce == false) {
-        int textPrYGeo = 50;
-        int counter = 0;
-        for (int pri = 0; pri < 563737 - 1; pri ++) {
-          FlightEntry data = dataList.get(pri);
-          //println(pri + ") Looking for: " + flight.start.name + " " + flight.end.name + " | from table : " +data.originStateABR + " " +data.destStateABR);
-          if (data.originStateABR.equals(flight.start.name) && data.destStateABR.equals(flight.end.name) && counter <= 14) {
-            text(data.flightDate + " from " + data.departureState + " to " + data.arrivalState, 820, textPrYGeo);
-            textPrYGeo += 25;
-            counter ++;
-          }
+      int textPrYGeo = 50;
+      int counter = 0;
+      for (int pri = 0; pri < 563737 - 1; pri ++) {
+        FlightEntry data = dataList.get(pri);
+        //println(pri + ") Looking for: " + flight.start.name + " " + flight.end.name + " | from table : " +data.originStateABR + " " +data.destStateABR);
+        if (data.originStateABR.equals(flight.start.name) && data.destStateABR.equals(flight.end.name) && counter <= 14) {
+          text(data.flightDate + " from " + data.departureState + " to " + data.arrivalState, 820, textPrYGeo);
+          textPrYGeo += 25;
+          counter ++;
         }
-        printedOnce = true;
       }
     }
   }
 
 
   void mousePressed() {
+    if (backBtn.onWidget(mouseX, mouseY)) {
+      currentScreen = ScreenId.Filter;
+    }
+    
     for (State state : states) {
       if (dist(mouseX, mouseY, state.x, state.y) < 10) {
         if (firstState == null) {
