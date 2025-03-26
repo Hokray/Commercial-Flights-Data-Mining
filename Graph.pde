@@ -1,17 +1,17 @@
-class Graphs 
+class Graph 
 {
   HashMap<String, Integer> destinationFrequencies = new HashMap();
   Map<String, Integer> sortedDestinationFrequencies;
   
   
   //default Constructor of class Graphs
-  Graphs()
+  Graph()
   {
     this.sortedDestinationFrequencies = sortByValue(destinationFrequencies);
   }
   
   //Overload contructor (to filter graphs!) do we need to overload the constructor or make different methods?
-  Graphs(HashMap<String,Integer> Variable, String filter) 
+  Graph(HashMap<String,Integer> Variable, String filter) 
   {
  //   this.sortedDestinationFrequencies = filteredGraph(Variable, filter);
   }

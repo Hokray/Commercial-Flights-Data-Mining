@@ -5,7 +5,7 @@ class ScreenBarGraph extends Screen {
   
   boolean showFilteredGraph = false; //for FilteredBarChart
   boolean showFilteredGraph2 = false;
-  Graphs graph = new Graphs();
+  Graph graph = new Graph();
 
   ScreenBarGraph() {
     super(ScreenId.BarGraph);
