@@ -11,10 +11,12 @@ Graphs graphBarChartMain;
 Graphs graphBarChartFiltered1;
 Graphs graphBarChartFiltered2;
 FilterSystem generalSearch;
+GeoFilter geoFilterPic;
 Screen screenMain;
 Screen screenSearch;
 Screen screenGraph;
 Screen screenGraphBar;
+Screen screenGeoFilter; //!
 int cntNumFl = 0; //Counting the number of flights in total
 int pages = 0;    //Pages to show the information
 String userInput = "";  // Stores the typed number
@@ -62,6 +64,7 @@ void setup()
   
   //Create the Search engine
   generalSearch = new FilterSystem();
+  geoFilterPic = new GeoFilter();
   
   // WE CREATE THE SCREENS AT THE END (for it to work properly!)
   // create the screens
@@ -69,6 +72,7 @@ void setup()
   screenSearch = new Screen(2, color(173,216, 230)); //Filter System Screen
   screenGraph = new Screen(3, color(173,216, 230)); //Graphs Selector Screen
   screenGraphBar = new Screen(31, color(173,216, 230)); //Barchart Screen
+  screenGeoFilter = new Screen(4, color(173,216, 230)); //Geo Filter (with a map)
  
 }
 
@@ -87,6 +91,10 @@ void draw()
       break;
       case 31:
       screenGraphBar.draw();
+      break;
+      case 4:
+      //geoFilterPic.mousePressed();
+      geoFilterPic.draw();
       break;
   }
 }
@@ -114,6 +122,14 @@ void mousePressed()
   {
     currentScreen = 1;
   }
+  if (screenSearch.widgets.get(1).onWidget(mouseX, mouseY) && currentScreen == 2)
+  {
+    currentScreen = 4;
+  }
+  if (screenGraph.widgets.get(0).onWidget(mouseX, mouseY) && currentScreen == 4)
+  {
+    currentScreen = 2;
+  }
   if (screenGraph.widgets.get(0).onWidget(mouseX, mouseY) && currentScreen == 3)
   {
     currentScreen = 1;
@@ -140,6 +156,9 @@ void mousePressed()
   {
     showFilteredGraph = false;
     showFilteredGraph2 = false;
+  }
+  if (currentScreen == 4  && !screenGraphBar.widgets.get(0).onWidget(mouseX, mouseY) && !screenGraphBar.widgets.get(1).onWidget(mouseX, mouseY) ){
+    geoFilterPic.mousePressedGeo();
   }
 }
 

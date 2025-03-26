@@ -10,6 +10,8 @@ class readingData //IGNORE THIS CLASS FOR NOW (ONLY READ DATA/DONE!)
   String arrivalState;
   String destinationAirport;
   String date;
+  String originStateABR;
+  String destStateABR;
   int distanceTraveled;
   Table row;
   
@@ -21,6 +23,8 @@ class readingData //IGNORE THIS CLASS FOR NOW (ONLY READ DATA/DONE!)
     flNumber = row.getString("MKT_CARRIER_FL_NUM");
     flightDate = row.getString("FL_DATE");   // this is an example of how the searching system through rows works you give it the row you want to search through and it will print out its element 
     departureState = row.getString("ORIGIN_CITY_NAME");
+    originStateABR = row.getString("ORIGIN_STATE_ABR");
+    destStateABR = row.getString("DEST_STATE_ABR");
     arrivalState = row.getString("DEST_CITY_NAME");   
     destinationAirport = row.getString("DEST");
     distanceTraveled = row.getInt("DISTANCE");
