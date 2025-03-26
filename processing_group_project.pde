@@ -39,6 +39,7 @@ enum ScreenId {
 //setup method (only one call to setup the program!)
 void setup()
 {
+  long startTime = System.currentTimeMillis();
   size(1280, 720);
   stdFont = loadFont("AgencyFB-Bold-18.vlw");
   headFont = loadFont("AgencyFB-Bold-48.vlw");
@@ -71,6 +72,8 @@ void setup()
   screens.add(new ScreenFilter());
   screens.add(new ScreenGeo());
   screens.add(new ScreenGraphSelector());
+  long endTime = System.currentTimeMillis();
+  println("Loaded in " + (endTime - startTime)/1000.0 + " seconds.");
 }
 
 
