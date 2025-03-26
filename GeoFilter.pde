@@ -94,7 +94,7 @@ class GeoFilter {
         int textPrYGeo = 50;
         int counter = 0;
         for (int pri = 0; pri < 563737 - 1; pri ++) {
-          readingData data = dataList.get(pri);
+          FlightEntry data = dataList.get(pri);
           //println(pri + ") Looking for: " + flight.start.name + " " + flight.end.name + " | from table : " +data.originStateABR + " " +data.destStateABR);
           if (data.originStateABR.equals(flight.start.name) && data.destStateABR.equals(flight.end.name) && counter <= 14) {
             text(data.flightDate + " from " + data.departureState + " to " + data.arrivalState, 820, textPrYGeo);
