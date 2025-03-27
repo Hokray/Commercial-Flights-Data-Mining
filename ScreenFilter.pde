@@ -36,7 +36,7 @@ class ScreenFilter extends Screen
     int textPrY = 20; // Starting point of printing the flights - Y coordinate
   
     //counting the number of "pages" so all the fliets will fit in
-    int pages = int(cntNumFl/20);
+    int pages = int(filteredList.size()/20);
   
     text("Click to enter a page number ", 50, 50);
     text("between 1 - " + pages, 80, 70);
@@ -59,30 +59,12 @@ class ScreenFilter extends Screen
   
     if (pageNumber >= 1 && pageNumber <= pages) 
     {
-      if( departureAirportFilter == "")
+      for (int i = (pageNumber - 1) * 20; i < (pageNumber - 1) * 20+ 20; i++)
       {
-        for (int i = (pageNumber - 1) * 20; i < (pageNumber - 1) * 20+ 20; i++)
-        {
-          FlightEntry data = dataList.get(i);
-          text(i+1 +")  " + data.destinationAirport + " "+ data.airline + " " + data.flNumber + ". Departing " + data.departureState + " and arriving at " + data.arrivalState, 400, textPrY);
-          textPrY += 35;
-        }
+        FlightEntry data = filteredList.get(i);
+        text(i+1 +")  " + data.destinationAirport + " "+ data.airline + " " + data.flNumber + ". Departing " + data.departureState + " and arriving at " + data.arrivalState, 400, textPrY);
+        textPrY += 35;
       }
-      else
-      {
-        for (int i = (pageNumber - 1) * 20; i < (pageNumber - 1) * 20+ 20; i++)
-        {
-          FlightEntry data = dataList.get(i);
-          //println("this is the loop for departure filter");
-          //println("destination airpor " + data.destinationAirport +" destInput " + departureAirportFilter);
-          if( data.destinationAirport.equals(departureAirportFilter) == true) //<>//
-          {
-            text(i+1 +")  " + data.destinationAirport + " "+ data.airline + " " + data.flNumber + ". Departing " + data.departureState + " and arriving at " + data.arrivalState, 400, textPrY); //<>//
-            textPrY += 35;
-          }
-        }
-      }
-      
     }    
   }
  
@@ -112,7 +94,11 @@ class ScreenFilter extends Screen
     if (depAptInput.isActive()) {
       String depAptInputContent = depAptInput.keyPressed();
       if (depAptInputContent != null) {
+        filteredList = new ArrayList(dataList); // Copy dataList to filteredList (We can filter this down in the Filter screen).
         departureAirportFilter = depAptInputContent;
+        if (depAptInputContent.equals(""))
+          return;
+        filteredList.removeIf(entry -> !entry.destinationAirport.equals(departureAirportFilter));
       }
     }
   }
