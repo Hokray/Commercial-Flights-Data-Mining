@@ -1,6 +1,7 @@
 class ScreenBarGraph extends Screen {
   Widget backBtn;
   Widget firstBtn;
+  Widget middleBtn;
   Widget secondBtn;
   
   boolean showFilteredGraph = false; //for FilteredBarChart
@@ -11,6 +12,7 @@ class ScreenBarGraph extends Screen {
     super(ScreenId.BarGraph);
     backBtn = addWidget(1150, 30, 100, 50, 255, "Go Back");
     firstBtn = addWidget(200, 600, 300, 100, 255, "First Half Of the Month");
+    middleBtn = addWidget(200, 600, 300, 100, 255, "First Half Of the Month");
     secondBtn = addWidget(800, 600, 300, 100, 255, "Final Half Of the Month");
   }
   
