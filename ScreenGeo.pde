@@ -5,7 +5,7 @@ class ScreenGeo extends Screen {
   State firstState = null;
   Flight flight;
   boolean printedOnce;
-  
+
   Widget backBtn;
 
   // Constructor automatically initializes the map and states
@@ -18,7 +18,7 @@ class ScreenGeo extends Screen {
 
     // Define cities with manual screen coordinates
     addStates();
-    
+
     backBtn = addWidget(1150, 30, 100, 50, 255, "Go Back");
   }
 
@@ -77,7 +77,7 @@ class ScreenGeo extends Screen {
 
   void draw() {
     background(defaultColor);
-    
+
     drawWidgets();
 
     //background(255);
@@ -104,8 +104,18 @@ class ScreenGeo extends Screen {
         //println(pri + ") Looking for: " + flight.start.name + " " + flight.end.name + " | from table : " +data.originStateABR + " " +data.destStateABR);
         if (data.originStateABR.equals(flight.start.name) && data.destStateABR.equals(flight.end.name) && counter <= 14) {
           textSize(16);
-          text(data.flNumber + ") " + data.flightDate + " from " + data.departureState + " to " + data.arrivalState, 820, textPrYGeo);
-          textPrYGeo += 25;
+          text(data.flNumber + ") " + data.flightDate.split(" ")[0] + " from " + data.departureState + " to " + data.arrivalState, 820, textPrYGeo);
+          if (data.cancelled == 1)
+          {
+            text ("CANCELLED", 820, textPrYGeo+15);
+          }
+          else {
+            if (data.depTime < 1000) text ("from " + (int) data.depTime/100 + " : " + data.depTime%100, 820, textPrYGeo + 15);
+            else text ("from " + (Integer.toString(data.depTime)).substring(0, 2) + " : " + data.depTime%100, 820, textPrYGeo + 15);
+            if (data.arrTime < 1000) text (" to " + (int) data.arrTime/100 + " : " + data.arrTime%100, 890, textPrYGeo + 15);
+            else text (" to " + (Integer.toString(data.arrTime)).substring(0, 2) + " : " + data.arrTime%100, 890, textPrYGeo + 15);
+          }
+          textPrYGeo += 35;
           counter ++;
         }
       }
@@ -117,7 +127,7 @@ class ScreenGeo extends Screen {
     if (backBtn.onWidget(mouseX, mouseY)) {
       currentScreen = ScreenId.Filter;
     }
-    
+
     for (State state : states) {
       if (dist(mouseX, mouseY, state.x, state.y) < 10) {
         if (firstState == null) {
