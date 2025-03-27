@@ -95,7 +95,7 @@ class ScreenGeo extends Screen {
     strokeWeight(2);
     if (flight != null) {
       line(flight.start.x, flight.start.y, flight.end.x, flight.end.y);
-      text ("15 Earliest flights from " + flight.start.name + " to " + flight.end.name, 850, 30);
+      text ("15 Earliest flights from " + flight.start.name + " to " + flight.end.name, width/5*4, 30);
 
       int textPrYGeo = 50;
       int counter = 0;

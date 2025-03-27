@@ -21,7 +21,6 @@ class ScreenBarGraph extends Screen {
       graph.loadGraphDataFiltered(filteredList, false);
     else
       graph.loadGraphDataMainBarChart(filteredList);
-
   }
   
   void draw() {
@@ -33,16 +32,16 @@ class ScreenBarGraph extends Screen {
     textSize(stdFontSize);
     
     String title = "frequency of destination airports";
-    int titleX = 400;
+    int titleX = width/2;
     
     if (showFilteredGraph) {
       title = "frequency of destination airports (FILTERED FIRST HALF OF MONTH!)";
-      titleX = 150;
+      titleX = width/2;
     }
     
     else if (showFilteredGraph2) {
       title = "frequency of destination airports (FILTERED FINAL HALF OF MONTH!)";
-      titleX = 150;
+      titleX = width/2;
     }
     
     else {
