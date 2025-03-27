@@ -95,7 +95,7 @@ class ScreenGeo extends Screen {
     strokeWeight(2);
     if (flight != null) {
       line(flight.start.x, flight.start.y, flight.end.x, flight.end.y);
-      text ("15 Earliest flights from " + flight.start.name + " to " + flight.end.name, 850, 30);
+      text ("15 Earliest flights from " + flight.start.name + " to " + flight.end.name, width/5*4, 30);
 
       int textPrYGeo = 50;
       int counter = 0;
@@ -104,7 +104,7 @@ class ScreenGeo extends Screen {
         //println(pri + ") Looking for: " + flight.start.name + " " + flight.end.name + " | from table : " +data.originStateABR + " " +data.destStateABR);
         if (data.originStateABR.equals(flight.start.name) && data.destStateABR.equals(flight.end.name) && counter <= 14) {
           textSize(16);
-          text(data.flNumber + ") " + data.flightDate + " from " + data.departureState + " to " + data.arrivalState, 820, textPrYGeo);
+          text(data.flNumber + ") " + data.flightDate + " from " + data.departureState + " to " + data.arrivalState, width/5*4, textPrYGeo);
           textPrYGeo += 25;
           counter ++;
         }
