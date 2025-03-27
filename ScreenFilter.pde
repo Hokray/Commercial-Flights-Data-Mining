@@ -59,12 +59,30 @@ class ScreenFilter extends Screen
   
     if (pageNumber >= 1 && pageNumber <= pages) 
     {
-      for (int i = (pageNumber - 1) * 20; i < (pageNumber - 1) * 20+ 20; i++)
+      if( departureAirportFilter == "")
       {
-        FlightEntry data = dataList.get(i);
-        text(i+1 +")  "+ data.airline + " " + data.flNumber + ". Departing " + data.departureState + " and arriving at " + data.arrivalState, 400, textPrY);
-        textPrY += 35;
+        for (int i = (pageNumber - 1) * 20; i < (pageNumber - 1) * 20+ 20; i++)
+        {
+          FlightEntry data = dataList.get(i);
+          text(i+1 +")  " + data.destinationAirport + " "+ data.airline + " " + data.flNumber + ". Departing " + data.departureState + " and arriving at " + data.arrivalState, 400, textPrY);
+          textPrY += 35;
+        }
       }
+      else
+      {
+        for (int i = (pageNumber - 1) * 20; i < (pageNumber - 1) * 20+ 20; i++)
+        {
+          FlightEntry data = dataList.get(i);
+          //println("this is the loop for departure filter");
+          //println("destination airpor " + data.destinationAirport +" destInput " + departureAirportFilter);
+          if( data.destinationAirport.equals(departureAirportFilter) == true) //<>//
+          {
+            text(i+1 +")  " + data.destinationAirport + " "+ data.airline + " " + data.flNumber + ". Departing " + data.departureState + " and arriving at " + data.arrivalState, 400, textPrY); //<>//
+            textPrY += 35;
+          }
+        }
+      }
+      
     }    
   }
  
