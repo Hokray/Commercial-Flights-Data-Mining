@@ -10,7 +10,6 @@ PFont stdFont;
 PFont headFont;
 final int stdFontSize = 18;
 final int headFontSize = 48;
-int cntNumFl = 0; //Counting the number of flights in total
 int storedNumber = 0;  // Variable to store the final number entered by the user
 
 final color defaultColor = color(173,216, 230);
@@ -48,7 +47,7 @@ void setup()
   Table table;
   table = loadTable("flights_full.csv", "header");
 
-  cntNumFl = table.getRowCount();
+  int cntNumFl = table.getRowCount();
   println(cntNumFl + " total number of rows in table");
 
   for (TableRow row : table.rows())

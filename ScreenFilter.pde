@@ -8,7 +8,7 @@ class ScreenFilter extends Screen
   int boxWidth = 50;
   int boxHeight = 40;
   
-  int pageNumber = 0;  // Variable to store the final number entered by the user
+  int pageNumber = 1;  // Variable to store the final number entered by the user
   String departureAirportFilter = "";
   
   TextInput pageInput;
@@ -36,7 +36,8 @@ class ScreenFilter extends Screen
     int textPrY = 20; // Starting point of printing the flights - Y coordinate
   
     //counting the number of "pages" so all the fliets will fit in
-    int pages = int(filteredList.size()/20);
+    int nEntries = filteredList.size();
+    int pages = nEntries/20;
   
     text("Click to enter a page number ", 50, 50);
     text("between 1 - " + pages, 80, 70);
@@ -57,10 +58,11 @@ class ScreenFilter extends Screen
     }
   
   
-    if (pageNumber >= 1 && pageNumber <= pages) 
+    if (pageNumber >= 1 && pageNumber <= pages + 1) 
     {
       for (int i = (pageNumber - 1) * 20; i < (pageNumber - 1) * 20+ 20; i++)
       {
+        if (i >= nEntries) break;
         FlightEntry data = filteredList.get(i);
         text(i+1 +")  " + data.destinationAirport + " "+ data.airline + " " + data.flNumber + ". Departing " + data.departureState + " and arriving at " + data.arrivalState, 400, textPrY);
         textPrY += 35;
