@@ -9,10 +9,15 @@ class ScreenFilter extends Screen
   int boxHeight = 40;
   
   int pageNumber = 1;  // Variable to store the final number entered by the user
-  String departureAirportFilter = "";
+  
+  String destinationAirportFilter = "";
+  String originAirportFilter = "";
+  String airlineFilter = "";
   
   TextInput pageInput;
-  TextInput depAptInput;
+  TextInput destAptInput;
+  TextInput oriAptInput;
+  TextInput airlineInput;
   
   //Constructor of class FilterSystem
   ScreenFilter()
@@ -21,7 +26,9 @@ class ScreenFilter extends Screen
     backBtn = addWidget(1150, 30, 100, 50, 255, "Go Back");
     geoBtn = addWidget(1150, 30+100, 100, 50, 255, "Geo");
     pageInput = new TextInput(boxX, boxY, boxWidth, boxHeight, #FFFFFF, true);
-    depAptInput = new TextInput(boxX, boxY + 100, boxWidth, boxHeight, #FFFFFF, false);
+    destAptInput = new TextInput(boxX, boxY + 100, boxWidth, boxHeight, #FFFFFF, false);
+    oriAptInput = new TextInput(boxX, boxY + 100 + 100, boxWidth, boxHeight, #FFFFFF, false);
+    airlineInput = new TextInput(boxX, boxY + 100 + 100 + 100, boxWidth, boxHeight, #FFFFFF, false);
   }
   
   
@@ -37,7 +44,7 @@ class ScreenFilter extends Screen
   
     //counting the number of "pages" so all the fliets will fit in
     int nEntries = filteredList.size();
-    int pages = nEntries/20;
+    int pages = nEntries/20 + 1;
   
     text("Click to enter a page number ", 50, 50);
     text("between 1 - " + pages, 80, 70);
@@ -48,13 +55,28 @@ class ScreenFilter extends Screen
     fill(255);
     text("Number entered: " + pageNumber, 50, boxY + 27 + 35);
     
-    text("Click to enter a departure airport code", 50, 50+70);
+    text("Click to enter a destination airport code", 50, 50+70);
     stroke(0);
     fill(255);
-    depAptInput.draw();
+    destAptInput.draw();
+    if (!destinationAirportFilter.equals("")) {
+      text("Only showing destinaton: " + destinationAirportFilter, 50, boxY + 100 + 27 + 35);
+    }
     
-    if (!departureAirportFilter.equals("")) {
-      text("Only showing departing from: " + departureAirportFilter, 50, boxY + 100 + 27 + 35);
+    text("Click to enter a origin airport code", 50, 50+70 + 100);
+    stroke(0);
+    fill(255);
+    oriAptInput.draw();
+    if (!originAirportFilter.equals("")) {
+      text("Only showing origin: " + originAirportFilter, 50, boxY + 100 + 100 + 27 + 35);
+    }
+  
+    text("Click to enter an airline", 50, 50+70 + 100 + 100);
+    stroke(0);
+    fill(255);
+    airlineInput.draw();
+    if (!airlineFilter.equals("")) {
+      text("Only showing airline: " + airlineFilter, 50, boxY + 100 + 100 + 100 + 27 + 35);
     }
   
   
@@ -64,7 +86,7 @@ class ScreenFilter extends Screen
       {
         if (i >= nEntries) break;
         FlightEntry data = filteredList.get(i);
-        text(i+1 +")  " + data.destinationAirport + " "+ data.airline + " " + data.flNumber + ". Departing " + data.departureState + " and arriving at " + data.arrivalState, 400, textPrY);
+        text(i+1 +")  " + data.destinationAirport + " "+ data.airline + " " + data.flNumber + ". departing " + data.departureState + " and arriving at " + data.arrivalState, 400, textPrY);
         textPrY += 35;
       }
     }    
@@ -82,7 +104,9 @@ class ScreenFilter extends Screen
     }
     
     pageInput.setActive(pageInput.onWidget(mouseX, mouseY)); // Set pageInput active if moused over.
-    depAptInput.setActive(depAptInput.onWidget(mouseX, mouseY));
+    destAptInput.setActive(destAptInput.onWidget(mouseX, mouseY));
+    oriAptInput.setActive(oriAptInput.onWidget(mouseX, mouseY));
+    airlineInput.setActive(airlineInput.onWidget(mouseX, mouseY));
   }
   
   void keyPressed() 
@@ -93,14 +117,39 @@ class ScreenFilter extends Screen
         pageNumber = int(pageInputContent);
       }
     }
-    if (depAptInput.isActive()) {
-      String depAptInputContent = depAptInput.keyPressed();
-      if (depAptInputContent != null) {
+    if (destAptInput.isActive()) {
+      String destAptInputContent = destAptInput.keyPressed();
+      if (destAptInputContent != null) {
         filteredList = new ArrayList(dataList); // Copy dataList to filteredList (We can filter this down in the Filter screen).
-        departureAirportFilter = depAptInputContent;
-        if (depAptInputContent.equals(""))
+        destinationAirportFilter = destAptInputContent;
+        if (destAptInputContent.equals("")) {
+          filteredList = new ArrayList(dataList); // Copy dataList to filteredList (We can filter this down in the Filter screen).
           return;
-        filteredList.removeIf(entry -> !entry.destinationAirport.equals(departureAirportFilter));
+        }
+        filteredList.removeIf(entry -> !entry.destinationAirport.equals(destinationAirportFilter));
+      }
+    }
+    if (oriAptInput.isActive()) {
+      String oriAptInputContent = oriAptInput.keyPressed();
+      if (oriAptInputContent != null) {
+        originAirportFilter = oriAptInputContent;
+        if (oriAptInputContent.equals("")) {
+          filteredList = new ArrayList(dataList); // Copy dataList to filteredList (We can filter this down in the Filter screen).
+          return;
+        }
+        filteredList.removeIf(entry -> !entry.originAirport.equals(originAirportFilter));
+      }
+    }
+    
+    if (airlineInput.isActive()) {
+      String airlineContent = airlineInput.keyPressed();
+      if (airlineContent != null) {
+        airlineFilter = airlineContent;
+        if (airlineContent.equals("")) {
+          filteredList = new ArrayList(dataList); // Copy dataList to filteredList (We can filter this down in the Filter screen).
+          return;
+        }
+        filteredList.removeIf(entry -> !entry.airline.equals(airlineContent));
       }
     }
   }
