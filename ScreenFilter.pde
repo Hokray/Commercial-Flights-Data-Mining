@@ -31,6 +31,10 @@ class ScreenFilter extends Screen
     background(defaultColor);
     drawWidgets();
     text(screenId.value(), 20, 30);
+    strokeWeight(6);
+    line(width/4, 20, width/4, height-20);
+    line(width/4*3, 20, width/4*3, height-20);
+    strokeWeight(4);
 
     textFont(stdFont);
     int textPrY = 20; // Starting point of printing the flights - Y coordinate
