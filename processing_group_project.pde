@@ -8,8 +8,10 @@ ArrayList<FlightEntry> dataList = new ArrayList<>();
 ArrayList<FlightEntry> filteredList = new ArrayList<>();
 PFont stdFont;
 PFont headFont;
+PFont widgetFont;
 final int stdFontSize = 18;
 final int headFontSize = 48;
+int cntNumFl = 0; //Counting the number of flights in total
 int storedNumber = 0;  // Variable to store the final number entered by the user
 
 final color defaultColor = color(173,216, 230);
@@ -42,6 +44,7 @@ void setup()
   size(1280, 720);
   stdFont = loadFont("AgencyFB-Bold-18.vlw");
   headFont = loadFont("AgencyFB-Bold-48.vlw");
+  widgetFont = loadFont("Dubai-Medium-48.vlw");
 
   // Load the CSV file
   Table table;

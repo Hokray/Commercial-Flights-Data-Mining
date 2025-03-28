@@ -4,10 +4,10 @@ class ScreenFilter extends Screen
   Widget geoBtn;
   int pages = 0;    //Pages to show the informatiton
   int boxX = 220;
-  int boxY = 25;
+  int boxY = 50;
   int boxWidth = 50;
   int boxHeight = 40;
-  
+
   int pageNumber = 1;  // Variable to store the final number entered by the user
   
   String destinationAirportFilter = "";
@@ -18,7 +18,7 @@ class ScreenFilter extends Screen
   TextInput destAptInput;
   TextInput oriAptInput;
   TextInput airlineInput;
-  
+   
   //Constructor of class FilterSystem
   ScreenFilter()
   {
@@ -26,9 +26,9 @@ class ScreenFilter extends Screen
     backBtn = addWidget(1150, 30, 100, 50, 255, "Go Back");
     geoBtn = addWidget(1150, 30+100, 100, 50, 255, "Geo");
     pageInput = new TextInput(boxX, boxY, boxWidth, boxHeight, #FFFFFF, true);
-    destAptInput = new TextInput(boxX, boxY + 100, boxWidth, boxHeight, #FFFFFF, false);
-    oriAptInput = new TextInput(boxX, boxY + 100 + 100, boxWidth, boxHeight, #FFFFFF, false);
-    airlineInput = new TextInput(boxX, boxY + 100 + 100 + 100, boxWidth, boxHeight, #FFFFFF, false);
+    destAptInput = new TextInput(boxX, boxY + 150, boxWidth, boxHeight, #FFFFFF, false);
+    oriAptInput = new TextInput(boxX, boxY + 150 + 100, boxWidth, boxHeight, #FFFFFF, false);
+    airlineInput = new TextInput(boxX, boxY + 150 + 100 + 100, boxWidth, boxHeight, #FFFFFF, false);
   }
   
   
@@ -46,8 +46,8 @@ class ScreenFilter extends Screen
     int nEntries = filteredList.size();
     int pages = nEntries/20 + 1;
   
-    text("Click to enter a page number ", 50, 50);
-    text("between 1 - " + pages, 80, 70);
+    text("Click to enter a page number ", 120, 50);
+    text("between 1 - " + pages, 90, 70);
     stroke(0);
     fill(255);
     pageInput.draw();
@@ -86,7 +86,7 @@ class ScreenFilter extends Screen
       {
         if (i >= nEntries) break;
         FlightEntry data = filteredList.get(i);
-        text(i+1 +")  " + data.destinationAirport + " "+ data.airline + " " + data.flNumber + ". departing " + data.departureState + " and arriving at " + data.arrivalState, 400, textPrY);
+        text(i+1 +")  "+ data.airline + " " + data.flNumber + ". Departing " + data.departureState + " and arriving at " + data.arrivalState, width/2, textPrY);
         textPrY += 35;
       }
     }    

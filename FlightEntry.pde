@@ -13,7 +13,10 @@ class FlightEntry //IGNORE THIS CLASS FOR NOW (ONLY READ DATA/DONE!)
   String date;
   String originStateABR;
   String destStateABR;
+  int depTime;
+  int arrTime;
   int distanceTraveled;
+  int cancelled;
   Table row;
   
   //Constructor of class readingData
@@ -30,6 +33,10 @@ class FlightEntry //IGNORE THIS CLASS FOR NOW (ONLY READ DATA/DONE!)
     destinationAirport = row.getString("DEST");
     originAirport = row.getString("ORIGIN");
     distanceTraveled = row.getInt("DISTANCE");
+    depTime = row.getInt("DEP_TIME");
+    arrTime = row.getInt("ARR_TIME");
+    cancelled = row.getInt("CANCELLED");
+    
   } 
   
   //this method print the flight data to the terminal (for testing!)
