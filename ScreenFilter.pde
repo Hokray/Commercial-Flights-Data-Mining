@@ -26,9 +26,9 @@ class ScreenFilter extends Screen
     backBtn = addWidget(1150, 30, 100, 50, 255, "Go Back");
     geoBtn = addWidget(1150, 30+100, 100, 50, 255, "Geo");
     pageInput = new TextInput(boxX, boxY, boxWidth, boxHeight, #FFFFFF, true);
-    destAptInput = new TextInput(boxX, boxY + 150, boxWidth, boxHeight, #FFFFFF, false);
-    oriAptInput = new TextInput(boxX, boxY + 150 + 100, boxWidth, boxHeight, #FFFFFF, false);
-    airlineInput = new TextInput(boxX, boxY + 150 + 100 + 100, boxWidth, boxHeight, #FFFFFF, false);
+    destAptInput = new TextInput(boxX, boxY + 100, boxWidth, boxHeight, #FFFFFF, false);
+    oriAptInput = new TextInput(boxX, boxY + 100 + 100, boxWidth, boxHeight, #FFFFFF, false);
+    airlineInput = new TextInput(boxX, boxY + 100 + 100 + 100, boxWidth, boxHeight, #FFFFFF, false);
   }
   
   
@@ -38,6 +38,12 @@ class ScreenFilter extends Screen
     background(defaultColor);
     drawWidgets();
     text(screenId.value(), 20, 30);
+    pageInput.draw();
+    destAptInput.draw();
+    oriAptInput.draw();
+    airlineInput.draw();
+
+    textAlign(LEFT, TOP);
 
     textFont(stdFont);
     int textPrY = 20; // Starting point of printing the flights - Y coordinate
@@ -46,37 +52,33 @@ class ScreenFilter extends Screen
     int nEntries = filteredList.size();
     int pages = nEntries/20 + 1;
   
-    text("Click to enter a page number ", 120, 50);
+    text("Click to enter a page number ", 50, 50);
     text("between 1 - " + pages, 90, 70);
     stroke(0);
     fill(255);
-    pageInput.draw();
     
     fill(255);
-    text("Number entered: " + pageNumber, 50, boxY + 27 + 35);
+    text("Number entered: " + pageNumber, 50, boxY + 27 + 15);
     
     text("Click to enter a destination airport code", 50, 50+70);
     stroke(0);
     fill(255);
-    destAptInput.draw();
     if (!destinationAirportFilter.equals("")) {
-      text("Only showing destinaton: " + destinationAirportFilter, 50, boxY + 100 + 27 + 35);
+      text("Only showing destinaton: " + destinationAirportFilter, 50, boxY + 100 + 35);
     }
     
     text("Click to enter a origin airport code", 50, 50+70 + 100);
     stroke(0);
     fill(255);
-    oriAptInput.draw();
     if (!originAirportFilter.equals("")) {
-      text("Only showing origin: " + originAirportFilter, 50, boxY + 100 + 100 + 27 + 35);
+      text("Only showing origin: " + originAirportFilter, 50, boxY + 100 + 100 + 35);
     }
   
     text("Click to enter an airline", 50, 50+70 + 100 + 100);
     stroke(0);
     fill(255);
-    airlineInput.draw();
     if (!airlineFilter.equals("")) {
-      text("Only showing airline: " + airlineFilter, 50, boxY + 100 + 100 + 100 + 27 + 35);
+      text("Only showing airline: " + airlineFilter, 50, boxY + 100 + 100 + 100 + 35);
     }
   
   
@@ -86,7 +88,7 @@ class ScreenFilter extends Screen
       {
         if (i >= nEntries) break;
         FlightEntry data = filteredList.get(i);
-        text(i+1 +")  "+ data.airline + " " + data.flNumber + ". Departing " + data.departureState + " and arriving at " + data.arrivalState, width/2, textPrY);
+        text(i+1 +")  "+ data.airline + " " + data.flNumber + ". Departing " + data.departureState + " and arriving at " + data.arrivalState, 400, textPrY);
         textPrY += 35;
       }
     }    

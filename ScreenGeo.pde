@@ -79,6 +79,8 @@ class ScreenGeo extends Screen {
     background(defaultColor);
 
     drawWidgets();
+    
+    textAlign(LEFT, CENTER);
 
     //background(255);
     image(map, 0, 0, 800, 500);
@@ -95,7 +97,7 @@ class ScreenGeo extends Screen {
     strokeWeight(2);
     if (flight != null) {
       line(flight.start.x, flight.start.y, flight.end.x, flight.end.y);
-      text ("15 Earliest flights from " + flight.start.name + " to " + flight.end.name, width/5*4, 30);
+      text ("15 Earliest flights from " + flight.start.name + " to " + flight.end.name, 840, 30);
 
       int textPrYGeo = 50;
       int counter = 0;
@@ -112,8 +114,8 @@ class ScreenGeo extends Screen {
           else {
             if (data.depTime < 1000) text ("from " + (int) data.depTime/100 + " : " + data.depTime%100, 820, textPrYGeo + 15);
             else text ("from " + (Integer.toString(data.depTime)).substring(0, 2) + " : " + data.depTime%100, 820, textPrYGeo + 15);
-            if (data.arrTime < 1000) text (" to " + (int) data.arrTime/100 + " : " + data.arrTime%100, 890, textPrYGeo + 15);
-            else text (" to " + (Integer.toString(data.arrTime)).substring(0, 2) + " : " + data.arrTime%100, 890, textPrYGeo + 15);
+            if (data.arrTime < 1000) text (" to " + (int) data.arrTime/100 + " : " + data.arrTime%100, 905, textPrYGeo + 15);
+            else text (" to " + (Integer.toString(data.arrTime)).substring(0, 2) + " : " + data.arrTime%100, 905, textPrYGeo + 15);
           }
           textPrYGeo += 35;
           counter ++;
