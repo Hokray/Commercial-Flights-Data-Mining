@@ -1,4 +1,4 @@
-class ScreenFilter extends Screen
+class ScreenFilter extends Screen //THIS CLASS CONTAIN THE SCREEN WHERE THE FILTER SYSTEM IS!
 {
   Widget backBtn;
   Widget geoBtn;
@@ -19,7 +19,7 @@ class ScreenFilter extends Screen
   TextInput oriAptInput;
   TextInput airlineInput;
    
-  //Constructor of class FilterSystem
+  //Constructor of class ScreenFilter
   ScreenFilter()
   {
     super(ScreenId.Filter);
@@ -32,7 +32,7 @@ class ScreenFilter extends Screen
   }
   
   
-  //Draw method of class FilterSystem
+  @Override
   void draw()
   {
     background(defaultColor);
@@ -94,14 +94,16 @@ class ScreenFilter extends Screen
     }    
   }
  
-   
+  @Override
   void mousePressed()
   {
-    if (backBtn.onWidget(mouseX, mouseY)) {
+    if (backBtn.onWidget(mouseX, mouseY)) 
+    {
       currentScreen = ScreenId.Menu;
     }
     
-    if (geoBtn.onWidget(mouseX, mouseY)) {
+    if (geoBtn.onWidget(mouseX, mouseY)) 
+    {
       currentScreen = ScreenId.Geo;
     }
     
@@ -113,9 +115,11 @@ class ScreenFilter extends Screen
   
   void keyPressed() 
   {
-    if (pageInput.isActive()) {
+    if (pageInput.isActive())
+    {
       String pageInputContent = pageInput.keyPressed();
-      if (pageInputContent != null) {
+      if (pageInputContent != null) 
+      {
         pageNumber = int(pageInputContent);
       }
     }

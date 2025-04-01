@@ -1,4 +1,4 @@
-class Graph 
+class Graph //THIS CLASS CONTAINS methods related to graph creation!
 {
   HashMap<String, Integer> destinationFrequencies = new HashMap();
   Map<String, Integer> sortedDestinationFrequencies;

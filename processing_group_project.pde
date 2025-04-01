@@ -19,7 +19,8 @@ final color defaultColor = color(173,216, 230);
 ArrayList<Screen> screens;
 ScreenId currentScreen = ScreenId.Menu;   // id if current screen (starts on screen 1 for now) 
 
-enum ScreenId {
+enum ScreenId 
+{
   Menu (0),
   Filter (1),
   Geo (11),
@@ -28,11 +29,13 @@ enum ScreenId {
   
   private int index;   
 
-  ScreenId(int index) {
+  ScreenId(int index)
+  {
       this.index = index;
   }
 
-  public int value() { 
+  public int value() 
+  { 
       return index; 
   }
 }
@@ -90,9 +93,12 @@ void draw() {
 }
 
 //this Method accept input from the user(mouseClick) (MAINLY FOR WIDGET USE!) //also, to change screens!
-void mousePressed() {
-  for (Screen screen : screens) {
-    if (screen.screenId == currentScreen) {
+void mousePressed()
+{
+  for (Screen screen : screens) 
+  {
+    if (screen.screenId == currentScreen)
+    {
       screen.mousePressed();
       break;
     }
@@ -100,18 +106,24 @@ void mousePressed() {
 }
 
 // This method receive Keyboard Input from the User (to search a flight!)
-void keyPressed() {
-  for (Screen screen : screens) {
-    if (screen.screenId == currentScreen) {
+void keyPressed() 
+{
+  for (Screen screen : screens)
+  {
+    if (screen.screenId == currentScreen) 
+    {
       screen.keyPressed();
       break;
     }
   }
 }
 
-void screenInit() {
-  for (Screen screen : screens) {
-    if (screen.screenId == currentScreen) {
+void screenInit()
+{
+  for (Screen screen : screens) 
+  {
+    if (screen.screenId == currentScreen) 
+    {
       screen.init();
       break;
     }

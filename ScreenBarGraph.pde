@@ -1,20 +1,25 @@
-class ScreenBarGraph extends Screen {
+class ScreenBarGraph extends Screen //THIS CLASS CONTAIN THE SCREEN WHERE THE GRAPH APPEARS!
+{
   Widget backBtn;
   Widget firstBtn;
   Widget secondBtn;
   
   boolean showFilteredGraph = false; //for FilteredBarChart
-  boolean showFilteredGraph2 = false;
+  boolean showFilteredGraph2 = false; //for FilteredBarChart
   Graph graph = new Graph();
-
-  ScreenBarGraph() {
+  
+  //Constructor of class ScreenBarGraph
+  ScreenBarGraph() 
+  {
     super(ScreenId.BarGraph);
     backBtn = addWidget(1150, 30, 100, 50, 255, "Go Back");
     firstBtn = addWidget(200, 600, 300, 100, 255, "First Half Of the Month");
     secondBtn = addWidget(800, 600, 300, 100, 255, "Final Half Of the Month");
   }
   
-  void init() {
+  @Override
+  void init() 
+  {
     if (showFilteredGraph)
       graph.loadGraphDataFiltered(filteredList, true);
     else if (showFilteredGraph2)
@@ -24,7 +29,9 @@ class ScreenBarGraph extends Screen {
 
   }
   
-  void draw() {
+  @Override
+  void draw() 
+  {
     background(defaultColor);
     drawWidgets();
     text(screenId.value(), 20, 30);
@@ -98,14 +105,16 @@ class ScreenBarGraph extends Screen {
     textFont(headFont);
     textSize(headFontSize); //<>//
     text(title, titleX, 50);
-  }
+  } //<>//
   
-  void mousePressed() {
+  @Override
+  void mousePressed()
+  {
     if (backBtn.onWidget(mouseX, mouseY))
     {
       currentScreen = ScreenId.GraphSelector; //<>//
     }
-    if (firstBtn.onWidget(mouseX, mouseY)) 
+    if (firstBtn.onWidget(mouseX, mouseY))  //<>//
     {
       showFilteredGraph = !showFilteredGraph;
       showFilteredGraph2 = false;

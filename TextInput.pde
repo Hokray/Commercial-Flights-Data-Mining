@@ -1,4 +1,4 @@
-class TextInput //Class Widget is reviewed
+class TextInput //Class TextInput (To be able to input text!)
 {
   int x_pos;
   int y_pos;
@@ -10,7 +10,7 @@ class TextInput //Class Widget is reviewed
   boolean active = false;
   boolean isNumber;
 
-  //Constructor of class Widget
+  //Constructor of class TextInput
   TextInput(int x_pos, int y_pos, int width, int height, color bg_color, boolean isNumber)
   {
     this.x_pos = x_pos;
@@ -21,7 +21,7 @@ class TextInput //Class Widget is reviewed
     this.isNumber = isNumber;
   }
   
-  //Draw method for class Widget
+  //Draw method for class TextInput
   void draw() 
   {
     if (!visible) return;
@@ -38,7 +38,8 @@ class TextInput //Class Widget is reviewed
     }
   }
   
-  String keyPressed() {
+  String keyPressed() 
+  {
     // Backspace removes the last character
     if (key == BACKSPACE && content.length() > 0)
     {
