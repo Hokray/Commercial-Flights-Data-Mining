@@ -2,6 +2,8 @@ class ScreenFilter extends Screen
 {
   Widget backBtn;
   Widget geoBtn;
+  Widget barGraphBtn;
+  Widget otherGraphBtn;
   int pages = 0;    //Pages to show the informatiton
   int boxX = 220;
   int boxY = 50;
@@ -29,6 +31,8 @@ class ScreenFilter extends Screen
     super(ScreenId.Filter);
     backBtn = addWidget(1150, 30, 100, 50, 255, "Go Back");
     geoBtn = addWidget(1150, 30+100, 100, 50, 255, "Geo");
+    barGraphBtn = addWidget(1150, 30+200, 100, 50, 255, "Bar Graph");
+    otherGraphBtn = addWidget(1150, 30+300, 100, 50, 255, "Other Graph");
     pageInput = new TextInput(boxX, boxY, boxWidth, boxHeight, #FFFFFF, true);
     oriAptInput = new TextInput(110, boxY + 100, boxWidth, boxHeight, #FFFFFF, false);
     destAptInput = new TextInput(220, boxY + 100, boxWidth, boxHeight, #FFFFFF, false);
@@ -54,7 +58,7 @@ class ScreenFilter extends Screen
     strokeWeight(6);
     line(width/4, 20, width/4, height-20);
     line(width/4*3, 20, width/4*3, height-20);
-    strokeWeight(4);
+    strokeWeight(1);
 
     textFont(stdFont);
     int textPrY = 20; // Starting point of printing the flights - Y coordinate
@@ -152,6 +156,15 @@ class ScreenFilter extends Screen
     
     if (geoBtn.onWidget(mouseX, mouseY)) {
       currentScreen = ScreenId.Geo;
+    }
+    
+    if (barGraphBtn.onWidget(mouseX, mouseY)) {
+      currentScreen = ScreenId.BarGraph;
+      screenInit();
+    }
+    
+    if (otherGraphBtn.onWidget(mouseX, mouseY)) {
+      currentScreen = ScreenId.OtherGraph;
     }
     
     pageInput.setActive(pageInput.onWidget(mouseX, mouseY)); // Set pageInput active if moused over.
