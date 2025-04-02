@@ -100,14 +100,14 @@ class ScreenBarGraph extends Screen {
     text("0", 150, 400);
     
     textFont(headFont);
-    textSize(headFontSize); //<>//
+    textSize(headFontSize); //<>// //<>//
     text(title, titleX, 50);
   }
   
   void mousePressed() {
     if (backBtn.onWidget(mouseX, mouseY))
     {
-      currentScreen = ScreenId.GraphSelector; //<>//
+      currentScreen = ScreenId.GraphSelector; //<>// //<>//
     }
     if (filterBtn.onWidget(mouseX, mouseY))
     {

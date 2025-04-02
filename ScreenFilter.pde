@@ -20,6 +20,9 @@ class ScreenFilter extends Screen
   String originStateFilter = "";
   String airlineFilter = "";
   String flNoFilter = "";
+
+  String dateFromFilter = "";
+  String dateUntilFilter = "";
   
   TextInput pageInput;
   
@@ -31,6 +34,9 @@ class ScreenFilter extends Screen
   
   TextInput destStateInput;
   TextInput oriStateInput;
+  
+  TextInput dateFromInput;
+  TextInput dateUntilInput;
    
   //Constructor of class FilterSystem
   ScreenFilter()
@@ -43,14 +49,18 @@ class ScreenFilter extends Screen
     
     pageInput = new TextInput(boxX, boxY, boxWidth, boxHeight, #FFFFFF, true);
     
-    airlineInput = new TextInput(110, boxY + 100, boxWidth, boxHeight, #FFFFFF, false);
-    flNoInput = new TextInput(220, boxY + 100, boxWidth, boxHeight, #FFFFFF, true);
+    int boxGap = 90;
+    airlineInput = new TextInput(110, boxY + boxGap, boxWidth, boxHeight, #FFFFFF, false);
+    flNoInput = new TextInput(220, boxY + boxGap, boxWidth, boxHeight, #FFFFFF, true);
     
-    oriAptInput = new TextInput(110, boxY + 200, boxWidth, boxHeight, #FFFFFF, false);
-    destAptInput = new TextInput(220, boxY + 200, boxWidth, boxHeight, #FFFFFF, false);
+    oriAptInput = new TextInput(110, boxY + 2*boxGap, boxWidth, boxHeight, #FFFFFF, false);
+    destAptInput = new TextInput(220, boxY + 2*boxGap, boxWidth, boxHeight, #FFFFFF, false);
     
-    oriStateInput = new TextInput(110, boxY + 300, boxWidth, boxHeight, #FFFFFF, false);
-    destStateInput = new TextInput(220, boxY + 300, boxWidth, boxHeight, #FFFFFF, false);
+    oriStateInput = new TextInput(110, boxY + 3*boxGap, boxWidth, boxHeight, #FFFFFF, false);
+    destStateInput = new TextInput(220, boxY + 3*boxGap, boxWidth, boxHeight, #FFFFFF, false);
+
+    dateFromInput = new TextInput(110, boxY + 4*boxGap, boxWidth, boxHeight, #FFFFFF, false);
+    dateUntilInput = new TextInput(220, boxY + 4*boxGap, boxWidth, boxHeight, #FFFFFF, false);
     
   }
   
@@ -69,6 +79,58 @@ class ScreenFilter extends Screen
     int[] hrs = milToHrs(mil);
     return String.format("%02d:%02d", hrs[0], hrs[1]);
   }
+  
+  // Turns "1/17/2022 00:00" into [2022, 1, 17]
+  int[] fromUsDate(String dateTimeString) {
+    String dateString = dateTimeString.split(" ")[0];
+    String[] components = dateString.split("/");
+
+    int[] returnval = {
+      parseInt(components[2]), // Year
+      parseInt(components[0]), // Month
+      parseInt(components[1]), // Day
+    };
+    return returnval;
+  }
+  
+  // Turns "17-01-2022" into [2022, 1, 17]
+  int[] fromEuDate(String dateString) {
+    String[] components = dateString.split("(/|-|\\.)");
+    if (components.length == 3) {
+      int[] returnval = {
+        parseInt(components[2]), // Year
+        parseInt(components[1]), // Month
+        parseInt(components[0]), // Day
+      };
+      if (returnval[0] < 100)
+        returnval[0] += 2000;
+      return returnval;
+    }
+    else if (components.length == 2) {
+      int[] returnval = {
+        2022, // Year
+        parseInt(components[1]), // Month
+        parseInt(components[0]), // Day
+      };
+      return returnval;
+    }
+    else if (components.length == 1 && parseInt(components[0]) > 0) {
+      int[] returnval = {2022, 1, parseInt(components[0])};
+      return returnval;
+    }
+    return null;
+  }
+  
+  // Turns [2022, 1, 17] into "17-01-2022"
+  String dateFormat(int[] dateArray) {
+    if (dateArray == null || dateArray.length < 3) return "";
+    return String.format("%02d-%02d-%04d", dateArray[2], dateArray[1], dateArray[0]); 
+  }
+  
+  String dateFormat(String dateTimeString) {
+    int[] dateArray = fromUsDate(dateTimeString);
+    return dateFormat(dateArray); 
+  }
 
   
   //Draw method of class FilterSystem
@@ -84,8 +146,11 @@ class ScreenFilter extends Screen
     oriStateInput.draw();
     airlineInput.draw();
     flNoInput.draw();
+    dateFromInput.draw();
+    dateUntilInput.draw();
+    
     textAlign(LEFT, TOP);
-    strokeWeight(6);
+    strokeWeight(2);
     line(width/4, 20, width/4, height-20);
     line(width/4*3, 20, width/4*3, height-20);
     strokeWeight(1);
@@ -182,11 +247,32 @@ class ScreenFilter extends Screen
     textAlign(CENTER, TOP);
     text(destinationStateFilter, x + boxWidth / 2, y + boxHeight + 10);
       
+    //
+    // DATE FILTER (FROM)
+    pos = dateFromInput.getPos(); x = pos[0]; y = pos[1];
+    textAlign(LEFT, TOP);
+    fill(255);
+    text("Date from and until (DD-MM-YYYY):", 10, y-20);
+
+    textAlign(RIGHT, CENTER); fill(0);
+    text("From", x-10, y + boxHeight / 2);
+    textAlign(CENTER, TOP); fill(255);
+    text(dateFormat(fromEuDate(dateFromFilter)), x + boxWidth / 2, y + boxHeight + 10);
+
+    //
+    // DATE FILTER (UNTIL)
+    pos = dateUntilInput.getPos(); x = pos[0]; y = pos[1];
+    textAlign(LEFT, TOP);
+    fill(255);
+
+    textAlign(RIGHT, CENTER); fill(0);
+    text("Until", x-10, y + boxHeight / 2);
+    textAlign(CENTER, TOP); fill(255);
+    text(dateFormat(fromEuDate(dateUntilFilter)), x + boxWidth / 2, y + boxHeight + 10);
 
 
     textAlign(LEFT, TOP);
     fill(0);
-    
     textPrY -= 46;
 
     for (int i = (pageNumber - 1) * entriesPerPage; i < (pageNumber - 1) * entriesPerPage+ entriesPerPage; i++)
@@ -233,6 +319,8 @@ class ScreenFilter extends Screen
       x = 350;
       y += 20;
       fill(255);
+      
+      text(dateFormat(data.date), x, y);
 
       x += 55;
       text(formatHrs(data.plannedDepTime), x+55, y);
@@ -298,6 +386,8 @@ class ScreenFilter extends Screen
     oriStateInput.setActive(oriStateInput.onWidget(mouseX, mouseY));
     airlineInput.setActive(airlineInput.onWidget(mouseX, mouseY));
     flNoInput.setActive(flNoInput.onWidget(mouseX, mouseY));
+    dateFromInput.setActive(dateFromInput.onWidget(mouseX, mouseY));
+    dateUntilInput.setActive(dateUntilInput.onWidget(mouseX, mouseY));
   }
   
   void applyFilters()
@@ -318,6 +408,22 @@ class ScreenFilter extends Screen
       filteredList.removeIf(entry -> !entry.airline.equals(airlineFilter));
     if (!flNoFilter.equals(""))
       filteredList.removeIf(entry -> !entry.flNumber.equals(flNoFilter));
+    if (!dateFromFilter.equals(""))
+      filteredList.removeIf((entry) -> {
+        int[] entryDate = fromUsDate(entry.date);
+        int[] fromDate = fromEuDate(dateFromFilter);
+        if (entryDate[0] <= fromDate[0] && entryDate[1] <= fromDate[1] &&  entryDate[2] < fromDate[2])
+          return true;
+        return false;
+      });
+    if (!dateUntilFilter.equals(""))
+      filteredList.removeIf((entry) -> {
+        int[] entryDate = fromUsDate(entry.date);
+        int[] untilDate = fromEuDate(dateUntilFilter);
+        if (entryDate[0] >= untilDate[0] && entryDate[1] >= untilDate[1] && entryDate[2] >= untilDate[2])
+          return true;
+        return false;
+      });
   }
     
   void keyPressed() 
@@ -375,7 +481,19 @@ class ScreenFilter extends Screen
         applyFilters();
       }
     }
+    if (dateFromInput.isActive()) {
+      String content = dateFromInput.keyPressed();
+      if (content != null) {
+        dateFromFilter = fromEuDate(content) != null ? content : "";
+        applyFilters();
+      }
+    }
+    if (dateUntilInput.isActive()) {
+      String content = dateUntilInput.keyPressed();
+      if (content != null) {
+        dateUntilFilter = fromEuDate(content) != null ? content : "";
+        applyFilters();
+      }
+    }
   }
-  
-  
 }
