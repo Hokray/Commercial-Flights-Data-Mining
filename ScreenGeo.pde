@@ -1,16 +1,28 @@
-class GeoFilter {
+class ScreenGeo extends Screen {
   PImage map;
   ArrayList<State> states;
   ArrayList<Flight> flights;
   State firstState = null;
+  Flight flight;
+  boolean printedOnce;
 
-  void setup() {
-    map = loadImage("america_map.gif"); // Load your map image
+  Widget backBtn;
+
+  // Constructor automatically initializes the map and states
+  ScreenGeo() {
+    super(ScreenId.Geo);
+    map = loadImage("america_map.gif"); // Load the map image
     states = new ArrayList<State>();
-    flights = new ArrayList<Flight>();
-
+    flight = null;
+    printedOnce = false;
 
     // Define cities with manual screen coordinates
+    addStates();
+
+    backBtn = addWidget(1150, 30, 100, 50, 255, "Go Back");
+  }
+
+  void addStates() {
     states.add(new State("WA", 110, 72));
     states.add(new State("OR", 90, 130));
     states.add(new State("CA", 80, 263));
@@ -23,7 +35,6 @@ class GeoFilter {
     states.add(new State("AZ", 168, 321));
     states.add(new State("NM", 252, 330));
     states.add(new State("TX", 349, 387));
-    states.add(new State("WY", 251, 179));
     states.add(new State("OK", 383, 316));
     states.add(new State("KS", 366, 263));
     states.add(new State("NE", 355, 212));
@@ -65,11 +76,17 @@ class GeoFilter {
   }
 
   void draw() {
-    background(255);
+    background(defaultColor);
+
+    drawWidgets();
+
+    textAlign(LEFT, CENTER);
+
+    //background(255);
     image(map, 0, 0, 800, 500);
 
 
-    // Draw cities
+    // Draw states
     fill(0);
     for (State state : states) {
       ellipse(state.x, state.y, 8, 8);
@@ -78,18 +95,54 @@ class GeoFilter {
     // Draw flight paths
     stroke(0, 100, 255);
     strokeWeight(2);
-    for (Flight flight : flights) {
+    if (flight != null) {
       line(flight.start.x, flight.start.y, flight.end.x, flight.end.y);
+      text ("15 Earliest flights from " + flight.start.name + " to " + flight.end.name, 840, 30);
+
+      ArrayList<ArrayList<Object>> sortFl = new ArrayList<>();
+
+      for (int pri = 0; pri < 563737 - 1; pri ++) {
+        FlightEntry data = dataList.get(pri);
+        //println(pri + ") Looking for: " + flight.start.name + " " + flight.end.name + " | from table : " +data.originStateABR + " " +data.destStateABR);
+        if (data.originStateABR.equals(flight.start.name) && data.destStateABR.equals(flight.end.name) && (data.cancelled != 1)) {
+          sortFl.add(new ArrayList<>(Arrays.asList(data.depTime, data.arrTime, data.cancelled, data.departureState, data.arrivalState, data.flNumber, data.flightDate)));
+        }
+      }
+      sortFl.sort((a, b) -> Integer.compare((Integer) a.get(0), (Integer) b.get(0)));
+
+      int textPrYGeo = 50;
+      for (int inner = 0; inner < Math.min(15, sortFl.size()); inner++) {
+        textSize(16);
+        int depTimeGeo =  (Integer) (sortFl.get(inner)).get(0);
+        int arrTimeGeo =  (Integer) (sortFl.get(inner)).get(1);
+        //int canGeo =  (Integer) (sortFl.get(inner)).get(2);
+        String stCiGeo =  ((String) (sortFl.get(inner)).get(3)).split(",")[0];
+        String endCiGeo =  ((String) (sortFl.get(inner)).get(4)).split(",")[0];
+        String flNumGeo =  (String) (sortFl.get(inner)).get(5);
+        String flDateGeo = (String) (sortFl.get(inner)).get(6);
+
+        text(flNumGeo + ") " + flDateGeo.split(" ")[0] + " from " + stCiGeo + " to " + endCiGeo, 820, textPrYGeo);
+        if (depTimeGeo < 1000) text ("from " + (int) depTimeGeo/100 + " : " + depTimeGeo%100, 820, textPrYGeo + 15);
+        else text ("from " + (Integer.toString(depTimeGeo)).substring(0, 2) + " : " + depTimeGeo%100, 820, textPrYGeo + 15);
+        if (arrTimeGeo < 1000) text (" to " + (int) arrTimeGeo/100 + " : " + arrTimeGeo%100, 895, textPrYGeo + 15);
+        else text (" to " + (Integer.toString(arrTimeGeo)).substring(0, 2) + " : " + arrTimeGeo%100, 895, textPrYGeo + 15);
+        textPrYGeo += 35;
+      }
     }
   }
 
+
   void mousePressed() {
+    if (backBtn.onWidget(mouseX, mouseY)) {
+      currentScreen = ScreenId.Filter;
+    }
+
     for (State state : states) {
       if (dist(mouseX, mouseY, state.x, state.y) < 10) {
         if (firstState == null) {
           firstState = state; // Select first city
         } else {
-          flights.add(new Flight(firstState, state)); // Create a flight
+          flight = new Flight(firstState, state); // Create a flight\
           firstState = null; // Reset selection
         }
         break;
@@ -97,7 +150,7 @@ class GeoFilter {
     }
   }
 
-  // City class
+  // State class
   class State {
     String name;
     float x, y;

@@ -1,25 +1,26 @@
-class Graphs 
+class Graph 
 {
   HashMap<String, Integer> destinationFrequencies = new HashMap();
   Map<String, Integer> sortedDestinationFrequencies;
   
   
   //default Constructor of class Graphs
-  Graphs()
+  Graph()
   {
     this.sortedDestinationFrequencies = sortByValue(destinationFrequencies);
   }
   
   //Overload contructor (to filter graphs!) do we need to overload the constructor or make different methods?
-  Graphs(HashMap<String,Integer> Variable, String filter) 
+  Graph(HashMap<String,Integer> Variable, String filter) 
   {
  //   this.sortedDestinationFrequencies = filteredGraph(Variable, filter);
   }
   
   //this method load the Data for the Graph (mainBarChart-DEST/Frequencies)
-  void loadGraphDataMainBarChart(ArrayList<readingData> dataList) 
+  void loadGraphDataMainBarChart(ArrayList<FlightEntry> dataList) 
   {
-        for (readingData dataProcessor : dataList) 
+        destinationFrequencies = new HashMap();
+        for (FlightEntry dataProcessor : dataList) 
         {
             String destination = dataProcessor.destinationAirport;
             Integer freq = destinationFrequencies.get(destination);
@@ -34,9 +35,10 @@ class Graphs
     }
     
   //this method load the data for the Filtered Bar Chart(FILTERED BY: first half of month/ final half of month)
-  void loadGraphDataFiltered(ArrayList<readingData> dataList, boolean firstHalf)  
+  void loadGraphDataFiltered(ArrayList<FlightEntry> dataList, boolean firstHalf)  
   {
-        for (readingData dataProcessor : dataList) 
+        destinationFrequencies = new HashMap();
+        for (FlightEntry dataProcessor : dataList) 
         {
             String date = dataProcessor.date;
             String strDate = date.split("/")[1];
@@ -83,42 +85,4 @@ class Graphs
         }
         return temp;
   }
-  
-  
-  
-  
-//  HashMap<String, Integer> filteredGraph(HashMap<String, Integer> hm, String filter) 
-  {
-    
-    
-    
-    
-    
-  }
-  
-  
-  void draw()
-  {
-    
-    
-    
-    
-    
-    
-  }
-    
-    
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
 }

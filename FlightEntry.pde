@@ -1,4 +1,4 @@
-class readingData //IGNORE THIS CLASS FOR NOW (ONLY READ DATA/DONE!)
+class FlightEntry //IGNORE THIS CLASS FOR NOW (ONLY READ DATA/DONE!)
 { 
   // this class should read the data from a csv file and store each line in a separate
   //class the seperate instances of the class can be done in the main 
@@ -9,21 +9,34 @@ class readingData //IGNORE THIS CLASS FOR NOW (ONLY READ DATA/DONE!)
   String departureState;
   String arrivalState;
   String destinationAirport;
+  String originAirport;
   String date;
+  String originStateABR;
+  String destStateABR;
+  int depTime;
+  int arrTime;
   int distanceTraveled;
+  int cancelled;
   Table row;
   
   //Constructor of class readingData
-  readingData(TableRow row)
+  FlightEntry(TableRow row)
   {
     date = row.getString("FL_DATE");
     airline = row.getString("MKT_CARRIER");
     flNumber = row.getString("MKT_CARRIER_FL_NUM");
     flightDate = row.getString("FL_DATE");   // this is an example of how the searching system through rows works you give it the row you want to search through and it will print out its element 
     departureState = row.getString("ORIGIN_CITY_NAME");
+    originStateABR = row.getString("ORIGIN_STATE_ABR");
+    destStateABR = row.getString("DEST_STATE_ABR");
     arrivalState = row.getString("DEST_CITY_NAME");   
     destinationAirport = row.getString("DEST");
+    originAirport = row.getString("ORIGIN");
     distanceTraveled = row.getInt("DISTANCE");
+    depTime = row.getInt("DEP_TIME");
+    arrTime = row.getInt("ARR_TIME");
+    cancelled = row.getInt("CANCELLED");
+    
   } 
   
   //this method print the flight data to the terminal (for testing!)
