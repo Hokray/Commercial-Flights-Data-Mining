@@ -19,6 +19,13 @@ abstract class Screen {
     return widget;
   }
   
+  Widget addWidget(int x, int y, int width, int height, color widgetColor, String label, int textSize) 
+  {
+    Widget widget = new Widget(x, y, width, height, widgetColor, label, textSize); 
+    widgets.add(widget);
+    return widget;
+  }
+  
   void drawWidgets() {
     for (int i = 0; i < widgets.size(); i++)
     {
