@@ -24,6 +24,8 @@ class ScreenFilter extends Screen
   String dateFromFilter = "";
   String dateUntilFilter = "";
   
+  Integer delayFilter = null;
+  
   TextInput pageInput;
   
   TextInput airlineInput;
@@ -37,6 +39,8 @@ class ScreenFilter extends Screen
   
   TextInput dateFromInput;
   TextInput dateUntilInput;
+  
+  TextInput delayInput;
    
   //Constructor of class FilterSystem
   ScreenFilter()
@@ -62,14 +66,21 @@ class ScreenFilter extends Screen
     dateFromInput = new TextInput(110, boxY + 4*boxGap, boxWidth, boxHeight, #FFFFFF, false);
     dateUntilInput = new TextInput(220, boxY + 4*boxGap, boxWidth, boxHeight, #FFFFFF, false);
     
+    delayInput = new TextInput(220, boxY + 5*boxGap, boxWidth, boxHeight, #FFFFFF, false);
+    
   }
   
   int[] milToHrs (int mil) {
-      int hours = mil / 100;
-      int mins = mil - (hours * 100);
-      int[] array = {hours, mins};
-      return array;
-    }
+    int hours = mil / 100;
+    int mins = mil - (hours * 100);
+    int[] array = {hours, mins};
+    return array;
+  }
+    
+  int milToMins (int mil) {
+    int[] array = milToHrs(mil);
+    return array[0] * 60 + array[1];
+  }
   
   String formatHrs(int[] hrs) {
     return String.format("%02d:%02d", hrs[0], hrs[1]);
@@ -77,7 +88,7 @@ class ScreenFilter extends Screen
   
   String formatHrs(int mil) {
     int[] hrs = milToHrs(mil);
-    return String.format("%02d:%02d", hrs[0], hrs[1]);
+    return formatHrs(hrs);
   }
   
   // Turns "1/17/2022 00:00" into [2022, 1, 17]
@@ -148,6 +159,7 @@ class ScreenFilter extends Screen
     flNoInput.draw();
     dateFromInput.draw();
     dateUntilInput.draw();
+    delayInput.draw();
     
     textAlign(LEFT, TOP);
     strokeWeight(2);
@@ -269,7 +281,18 @@ class ScreenFilter extends Screen
     text("Until", x-10, y + boxHeight / 2);
     textAlign(CENTER, TOP); fill(255);
     text(dateFormat(fromEuDate(dateUntilFilter)), x + boxWidth / 2, y + boxHeight + 10);
+    
+    //
+    // DELAY FILTER
+    pos = delayInput.getPos(); x = pos[0]; y = pos[1];
+    textAlign(LEFT, TOP);
+    fill(255);
+    text("Delayed more than", 10, y-20);
 
+    textAlign(RIGHT, CENTER); fill(0);
+    text("Mins", x-10, y + boxHeight / 2);
+    textAlign(CENTER, TOP); fill(255);
+    text((delayFilter != null) ? delayFilter.toString() : "", x + boxWidth / 2, y + boxHeight + 10);
 
     textAlign(LEFT, TOP);
     fill(0);
@@ -334,7 +357,7 @@ class ScreenFilter extends Screen
       }
       
       x += 55;
-      int depDiff = data.depTime - data.plannedDepTime;
+      int depDiff = milToMins(data.depTime) - milToMins(data.plannedDepTime);
       String sign = depDiff < 0 ? "-" : "+";
       text(formatHrs(data.plannedDepTime), x, y);
       if (sign == "-" || depDiff == 0)
@@ -388,6 +411,7 @@ class ScreenFilter extends Screen
     flNoInput.setActive(flNoInput.onWidget(mouseX, mouseY));
     dateFromInput.setActive(dateFromInput.onWidget(mouseX, mouseY));
     dateUntilInput.setActive(dateUntilInput.onWidget(mouseX, mouseY));
+    delayInput.setActive(delayInput.onWidget(mouseX, mouseY));
   }
   
   void applyFilters()
@@ -424,6 +448,10 @@ class ScreenFilter extends Screen
           return true;
         return false;
       });
+      
+    if (delayFilter != null) {
+      filteredList.removeIf(entry -> milToMins(entry.depTime) - milToMins(entry.plannedDepTime) < delayFilter);
+    }
   }
     
   void keyPressed() 
@@ -492,6 +520,14 @@ class ScreenFilter extends Screen
       String content = dateUntilInput.keyPressed();
       if (content != null) {
         dateUntilFilter = fromEuDate(content) != null ? content : "";
+        applyFilters();
+      }
+    }
+    if (delayInput.isActive()) {
+      String content = delayInput.keyPressed();
+      if (content != null) {
+        delayFilter = parseInt(content);
+        if (content.equals("")) delayFilter = null;
         applyFilters();
       }
     }
