@@ -103,7 +103,7 @@ class ScreenFilter extends Screen
     
     //
     // STATE FILTER
-    pos = destStateInput.getPos();
+    pos = oriStateInput.getPos();
     x = pos[0]; y = pos[1];
     textAlign(LEFT, TOP);
     fill(255);
@@ -170,6 +170,8 @@ class ScreenFilter extends Screen
     pageInput.setActive(pageInput.onWidget(mouseX, mouseY)); // Set pageInput active if moused over.
     destAptInput.setActive(destAptInput.onWidget(mouseX, mouseY));
     oriAptInput.setActive(oriAptInput.onWidget(mouseX, mouseY));
+    destStateInput.setActive(destAptInput.onWidget(mouseX, mouseY));
+    oriStateInput.setActive(oriAptInput.onWidget(mouseX, mouseY));
     airlineInput.setActive(airlineInput.onWidget(mouseX, mouseY));
   }
   
