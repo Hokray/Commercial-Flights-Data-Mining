@@ -95,11 +95,12 @@ class ScreenGeo extends Screen {
     // Draw flight paths
     stroke(0, 100, 255);
     strokeWeight(2);
+    textAlign(LEFT);
     if (flight != null) {
       line(flight.start.x, flight.start.y, flight.end.x, flight.end.y);
-      text ("15 Earliest flights from " + flight.start.name + " to " + flight.end.name, 840, 30);
+      text ("15 Earliest flights from " + flight.start.name + " to " + flight.end.name, 835, 65);
 
-      int textPrYGeo = 50;
+      int textPrYGeo = 130;
       int counter = 0;
       for (int pri = 0; pri < 563737 - 1; pri ++) {
         FlightEntry data = dataList.get(pri);
@@ -114,8 +115,8 @@ class ScreenGeo extends Screen {
           else {
             if (data.depTime < 1000) text ("from " + (int) data.depTime/100 + " : " + data.depTime%100, 820, textPrYGeo + 15);
             else text ("from " + (Integer.toString(data.depTime)).substring(0, 2) + " : " + data.depTime%100, 820, textPrYGeo + 15);
-            if (data.arrTime < 1000) text (" to " + (int) data.arrTime/100 + " : " + data.arrTime%100, 905, textPrYGeo + 15);
-            else text (" to " + (Integer.toString(data.arrTime)).substring(0, 2) + " : " + data.arrTime%100, 905, textPrYGeo + 15);
+            if (data.arrTime < 1000) text (" to " + (int) data.arrTime/100 + " : " + data.arrTime%100, 900, textPrYGeo + 15);
+            else text (" to " + (Integer.toString(data.arrTime)).substring(0, 2) + " : " + data.arrTime%100, 900, textPrYGeo + 15);
           }
           textPrYGeo += 35;
           counter ++;
