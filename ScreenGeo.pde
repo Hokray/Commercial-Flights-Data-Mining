@@ -79,6 +79,8 @@ class ScreenGeo extends Screen {
     background(defaultColor);
 
     drawWidgets();
+    
+    textAlign(LEFT, CENTER);
 
     //background(255);
     image(map, 0, 0, 800, 500);

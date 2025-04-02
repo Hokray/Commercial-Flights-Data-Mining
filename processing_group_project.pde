@@ -50,7 +50,7 @@ void setup()
   Table table;
   table = loadTable("flights_full.csv", "header");
 
-  cntNumFl = table.getRowCount();
+  int cntNumFl = table.getRowCount();
   println(cntNumFl + " total number of rows in table");
 
   for (TableRow row : table.rows())

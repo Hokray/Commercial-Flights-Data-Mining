@@ -21,6 +21,7 @@ class ScreenBarGraph extends Screen {
       graph.loadGraphDataFiltered(filteredList, false);
     else
       graph.loadGraphDataMainBarChart(filteredList);
+
   }
   
   void draw() {

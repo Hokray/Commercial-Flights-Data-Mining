@@ -29,8 +29,9 @@ class TextInput //Class Widget is reviewed
     rect(x_pos, y_pos, width, height);
     textFont(stdFont);
     textSize(stdFontSize);
+    textAlign(LEFT, CENTER);
     fill(0);
-    text(content, x_pos + 15, y_pos + 27);
+    text(content, x_pos + 15, y_pos + this.height / 2 );
     
     if (isActive() && (frameCount % 60 < 30)) { // Cursor blinker every half second. Does not yet move with text.
       rect(x_pos + 2, y_pos + 2, 1, height - 4);
