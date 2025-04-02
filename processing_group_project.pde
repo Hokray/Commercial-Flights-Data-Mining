@@ -24,7 +24,8 @@ enum ScreenId {
   Filter (1),
   Geo (11),
   GraphSelector (2),
-  BarGraph (21);
+  BarGraph (21),
+  OtherGraph (22);
   
   private int index;   
 
@@ -74,6 +75,7 @@ void setup()
   screens.add(new ScreenFilter());
   screens.add(new ScreenGeo());
   screens.add(new ScreenGraphSelector());
+  screens.add(new ScreenOtherGraph());
   long endTime = System.currentTimeMillis();
   println("Loaded in " + (endTime - startTime)/1000.0 + " seconds.");
 }
