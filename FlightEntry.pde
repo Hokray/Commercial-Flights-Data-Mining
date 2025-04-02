@@ -15,6 +15,8 @@ class FlightEntry //IGNORE THIS CLASS FOR NOW (ONLY READ DATA/DONE!)
   String destStateABR;
   int depTime;
   int arrTime;
+  int plannedDepTime;
+  int plannedArrTime;
   int distanceTraveled;
   int cancelled;
   Table row;
@@ -35,6 +37,8 @@ class FlightEntry //IGNORE THIS CLASS FOR NOW (ONLY READ DATA/DONE!)
     distanceTraveled = row.getInt("DISTANCE");
     depTime = row.getInt("DEP_TIME");
     arrTime = row.getInt("ARR_TIME");
+    plannedDepTime = row.getInt("CRS_DEP_TIME");
+    plannedArrTime = row.getInt("CRS_ARR_TIME");
     cancelled = row.getInt("CANCELLED");
     
   } 
