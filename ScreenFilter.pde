@@ -12,11 +12,15 @@ class ScreenFilter extends Screen
   
   String destinationAirportFilter = "";
   String originAirportFilter = "";
+  String destinationStateFilter = "";
+  String originStateFilter = "";
   String airlineFilter = "";
   
   TextInput pageInput;
   TextInput destAptInput;
   TextInput oriAptInput;
+  TextInput destStateInput;
+  TextInput oriStateInput;
   TextInput airlineInput;
    
   //Constructor of class FilterSystem
@@ -26,8 +30,10 @@ class ScreenFilter extends Screen
     backBtn = addWidget(1150, 30, 100, 50, 255, "Go Back");
     geoBtn = addWidget(1150, 30+100, 100, 50, 255, "Geo");
     pageInput = new TextInput(boxX, boxY, boxWidth, boxHeight, #FFFFFF, true);
-    destAptInput = new TextInput(boxX, boxY + 100, boxWidth, boxHeight, #FFFFFF, false);
-    oriAptInput = new TextInput(boxX, boxY + 100 + 100, boxWidth, boxHeight, #FFFFFF, false);
+    oriAptInput = new TextInput(110, boxY + 100, boxWidth, boxHeight, #FFFFFF, false);
+    destAptInput = new TextInput(220, boxY + 100, boxWidth, boxHeight, #FFFFFF, false);
+    oriStateInput = new TextInput(110, boxY + 200, boxWidth, boxHeight, #FFFFFF, false);
+    destStateInput = new TextInput(220, boxY + 200, boxWidth, boxHeight, #FFFFFF, false);
     airlineInput = new TextInput(boxX, boxY + 100 + 100 + 100, boxWidth, boxHeight, #FFFFFF, false);
   }
   
@@ -41,6 +47,8 @@ class ScreenFilter extends Screen
     pageInput.draw();
     destAptInput.draw();
     oriAptInput.draw();
+    destStateInput.draw();
+    oriStateInput.draw();
     airlineInput.draw();
 
     textAlign(LEFT, TOP);
@@ -52,27 +60,65 @@ class ScreenFilter extends Screen
     int nEntries = filteredList.size();
     int pages = nEntries/20 + 1;
   
-    text("Click to enter a page number ", 50, 50);
-    text("between 1 - " + pages, 90, 70);
+    int[] pos = pageInput.getPos();
+    int x = pos[0], y = pos[1];
+    textAlign(RIGHT, TOP);
     stroke(0);
+    text("Click to enter a page number\n between 1-" + pages, x - 20, y);
+    textAlign(CENTER);
+    text(pageNumber, x + (boxWidth / 2), y + 60);
+
+    pos = oriAptInput.getPos();
+    x = pos[0]; y = pos[1];
+
+    //
+    // AIRPORT FILTER
+    textAlign(LEFT, TOP);
     fill(255);
+    text("Airport Filter (IATA Code, e.g. JFK or LAX):", 10, y-20);
     
+    textAlign(RIGHT, CENTER);
+    fill(0);
+    text("Origin", x-10, y + boxHeight / 2);
     fill(255);
-    text("Number entered: " + pageNumber, 50, boxY + 27 + 15);
+    textAlign(CENTER, TOP);
+    text(originAirportFilter, x + boxWidth / 2, y + boxHeight + 10);
     
-    text("Click to enter a destination airport code", 50, 50+70);
-    stroke(0);
-    fill(255);
-    if (!destinationAirportFilter.equals("")) {
-      text("Only showing destinaton: " + destinationAirportFilter, 50, boxY + 100 + 35);
-    }
+    pos = destAptInput.getPos();
+    x = pos[0]; y = pos[1];
     
-    text("Click to enter a origin airport code", 50, 50+70 + 100);
-    stroke(0);
+    textAlign(RIGHT, CENTER);
+    fill(0);
+    text("Dest", x-10, y + boxHeight / 2);
     fill(255);
-    if (!originAirportFilter.equals("")) {
-      text("Only showing origin: " + originAirportFilter, 50, boxY + 100 + 100 + 35);
-    }
+    textAlign(CENTER, TOP);
+    text(destinationAirportFilter, x + boxWidth / 2, y + boxHeight + 10);
+    
+    //
+    // STATE FILTER
+    pos = destStateInput.getPos();
+    x = pos[0]; y = pos[1];
+    textAlign(LEFT, TOP);
+    fill(255);
+    text("State Filter (USPS Code, e.g. NY, CA, or TX):", 10, y-20);
+    
+    textAlign(RIGHT, CENTER);
+    fill(0);
+    text("Origin", x-10, y + boxHeight / 2);
+    fill(255);
+    textAlign(CENTER, TOP);
+    text(originStateFilter, x + boxWidth / 2, y + boxHeight + 10);
+    
+    pos = destStateInput.getPos();
+    x = pos[0]; y = pos[1];
+    textAlign(RIGHT, CENTER);
+    fill(0);
+    text("Dest", x-10, y + boxHeight / 2);
+    fill(255);
+    textAlign(CENTER, TOP);
+    text(destinationStateFilter, x + boxWidth / 2, y + boxHeight + 10);
+      
+    textAlign(LEFT);
   
     text("Click to enter an airline", 50, 50+70 + 100 + 100);
     stroke(0);
