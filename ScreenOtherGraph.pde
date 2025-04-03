@@ -46,24 +46,23 @@ class ScreenOtherGraph extends Screen
     int subtotal = 0;
     for (int i = 0; i < angles.length; i++) {
       subtotal += angles[i];
-      println(angles[i]);
     }
-    println(subtotal);
     for (int i = 0; i < angles.length; i++) {
       angles[i] = (angles[i]*360)/subtotal;
-      println(angles[i]);
     }
     
     float lastAngle = 0;
     for (int i = 0; i < angles.length; i++) {
-      float gray = map(i, 0, angles.length, 0, 255);
-      key(gray, i);
-      fill(gray);
+      colorMode(HSB, 360);
+      color szin = color( i*(360/9), 360, 360);
+      //float gray = map(i, 0, angles.length, 0, 255);
+      key(szin, i);
+      fill(szin);
       arc(width/2, height/2, diameter, diameter, lastAngle, lastAngle+radians((float)angles[i]));
       lastAngle += (float)radians((float)angles[i]);
     }
   }
-  void key(float gray, int i) {
+  void key(color gray, int i) {
     fill(gray);
     rect(100, 50+(i*70), 50, 50);
     text(airlines[i], 200, 80+(i*70));
