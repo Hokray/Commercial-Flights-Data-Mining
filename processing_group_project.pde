@@ -9,31 +9,33 @@ ArrayList<FlightEntry> filteredList = new ArrayList<>();
 PFont stdFont;
 PFont headFont;
 PFont widgetFont;
+PImage cursor;
 final int stdFontSize = 18;
 final int headFontSize = 48;
 int cntNumFl = 0; //Counting the number of flights in total
 int storedNumber = 0;  // Variable to store the final number entered by the user
 
-final color defaultColor = color(173,216, 230);
+final color defaultColor = color(173, 216, 230);
 
 ArrayList<Screen> screens;
-ScreenId currentScreen = ScreenId.Menu;   // id if current screen (starts on screen 1 for now) 
+ScreenId currentScreen = ScreenId.Menu;   // id if current screen (starts on screen 1 for now)
 
 enum ScreenId {
   Menu (0),
-  Filter (1),
-  Geo (11),
-  GraphSelector (2),
-  BarGraph (21);
-  
-  private int index;   
+    Filter (1),
+    Geo (11),
+    GraphSelector (2),
+    BarGraph (21),
+    OtherGraph (22);
+
+  private int index;
 
   ScreenId(int index) {
-      this.index = index;
+    this.index = index;
   }
 
-  public int value() { 
-      return index; 
+  public int value() {
+    return index;
   }
 }
 
@@ -45,6 +47,7 @@ void setup()
   stdFont = loadFont("AgencyFB-Bold-18.vlw");
   headFont = loadFont("AgencyFB-Bold-48.vlw");
   widgetFont = loadFont("Dubai-Medium-48.vlw");
+  cursor = loadImage("Cursor.png");
 
   // Load the CSV file
   Table table;
@@ -58,14 +61,14 @@ void setup()
     FlightEntry dataProcessor = new FlightEntry(row);
     dataList.add(dataProcessor);
   }
-  
+
   filteredList = new ArrayList(dataList); // Copy dataList to filteredList (We can filter this down in the Filter screen).
-   
+
   //print data in the terminal
   dataList.get(0).printData();
-  
+
   //Create the Search engine
-  
+
   // WE CREATE THE SCREENS AT THE END (for it to work properly!)
   // create the screens
   screens = new ArrayList<Screen>();
@@ -74,6 +77,7 @@ void setup()
   screens.add(new ScreenFilter());
   screens.add(new ScreenGeo());
   screens.add(new ScreenGraphSelector());
+  screens.add(new ScreenOtherGraph());
   long endTime = System.currentTimeMillis();
   println("Loaded in " + (endTime - startTime)/1000.0 + " seconds.");
 }
@@ -87,6 +91,7 @@ void draw() {
       break;
     }
   }
+  cursor(cursor, 0, 14);
 }
 
 //this Method accept input from the user(mouseClick) (MAINLY FOR WIDGET USE!) //also, to change screens!

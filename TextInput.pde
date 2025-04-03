@@ -88,6 +88,11 @@ class TextInput //Class Widget is reviewed
     this.active = a;
   }
   
+  int[] getPos() {
+    int[] array = {x_pos, y_pos};
+    return array;
+  }
+  
   boolean isActive() {
     return this.active;
   }
