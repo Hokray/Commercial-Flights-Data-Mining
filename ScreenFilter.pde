@@ -174,6 +174,7 @@ class ScreenFilter extends Screen
     //counting the number of "pages" so all the fliets will fit in
     int nEntries = filteredList.size();
     pages = nEntries/entriesPerPage + 1;
+    pageNumber = max(min(pageNumber, pages), 1);
   
     int[] pos = pageInput.getPos();
     int x = pos[0], y = pos[1];
@@ -293,6 +294,12 @@ class ScreenFilter extends Screen
     text("Mins", x-10, y + boxHeight / 2);
     textAlign(CENTER, TOP); fill(255);
     text((delayFilter != null) ? delayFilter.toString() : "", x + boxWidth / 2, y + boxHeight + 10);
+    
+    x = 220; y = 700;
+    textAlign(RIGHT, CENTER); fill(0);
+    text("Total entries:", x - 10, y);
+    textAlign(LEFT, CENTER);
+    text(String.format("%,d", nEntries), x, y);
 
     textAlign(LEFT, TOP);
     fill(0);
@@ -436,22 +443,19 @@ class ScreenFilter extends Screen
       filteredList.removeIf((entry) -> {
         int[] entryDate = fromUsDate(entry.date);
         int[] fromDate = fromEuDate(dateFromFilter);
-        if (entryDate[0] <= fromDate[0] && entryDate[1] <= fromDate[1] &&  entryDate[2] < fromDate[2])
-          return true;
-        return false;
+        return (entryDate[0] <= fromDate[0] && entryDate[1] <= fromDate[1] &&  entryDate[2] < fromDate[2]);
       });
     if (!dateUntilFilter.equals(""))
       filteredList.removeIf((entry) -> {
         int[] entryDate = fromUsDate(entry.date);
         int[] untilDate = fromEuDate(dateUntilFilter);
-        if (entryDate[0] >= untilDate[0] && entryDate[1] >= untilDate[1] && entryDate[2] >= untilDate[2])
-          return true;
-        return false;
+        return (entryDate[0] >= untilDate[0] && entryDate[1] >= untilDate[1] && entryDate[2] >= untilDate[2]);
       });
       
     if (delayFilter != null) {
       filteredList.removeIf(entry -> milToMins(entry.depTime) - milToMins(entry.plannedDepTime) < delayFilter);
     }
+
   }
     
   void keyPressed() 
