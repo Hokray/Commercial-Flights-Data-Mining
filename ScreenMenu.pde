@@ -12,7 +12,6 @@ class ScreenMenu extends Screen {
     background(defaultColor);
     drawWidgets();
     text(screenId.value(), 20, 30);
-    
   }
   
   void mousePressed() {
