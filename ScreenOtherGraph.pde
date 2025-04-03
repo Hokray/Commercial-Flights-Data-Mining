@@ -3,7 +3,8 @@ class ScreenOtherGraph extends Screen
   Widget backBtn;
   Widget filterBtn;
   Graph graph = new Graph();
-  int[] angles = { 30, 10, 45, 35, 60, 38, 75, 67 };
+  double[] angles = { 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+  String[] airlines = { "AA", "AS", "B6", "DL", "F9", "G4", "HA", "NK", "UA" };
   
   ScreenOtherGraph() {
     super(ScreenId.OtherGraph);
@@ -16,9 +17,9 @@ class ScreenOtherGraph extends Screen
     background(defaultColor);
     drawWidgets();
     text(screenId.value(), 20, 30);
-    
-    pieChart(300, angles);
-
+    textAlign(CENTER);
+    text(("Frequancy of flights by airline"), width/2, 50);
+    pieChart(500, angles);
   }
   
   void mousePressed()
@@ -33,19 +34,38 @@ class ScreenOtherGraph extends Screen
     }
 
   }
-  void pieChart(float diameter, int[] data) {
-    
+  void pieChart(float diameter, double[] angles) {
     
     for (FlightEntry entry:filteredList) {
-//      entry.airline
+      for (int i = 0; i < 9; i++) {
+        if (entry.airline.equalsIgnoreCase(airlines[i])) {
+          angles[i]++;        
+        }
+      }
+    }
+    int subtotal = 0;
+    for (int i = 0; i < angles.length; i++) {
+      subtotal += angles[i];
+      println(angles[i]);
+    }
+    println(subtotal);
+    for (int i = 0; i < angles.length; i++) {
+      angles[i] = (angles[i]*360)/subtotal;
+      println(angles[i]);
     }
     
     float lastAngle = 0;
-    for (int i = 0; i < data.length; i++) {
-      float gray = map(i, 0, data.length, 0, 255);
+    for (int i = 0; i < angles.length; i++) {
+      float gray = map(i, 0, angles.length, 0, 255);
+      key(gray, i);
       fill(gray);
-      arc(width/2, height/2, diameter, diameter, lastAngle, lastAngle+radians(data[i]));
-      lastAngle += radians(data[i]);
+      arc(width/2, height/2, diameter, diameter, lastAngle, lastAngle+radians((float)angles[i]));
+      lastAngle += (float)radians((float)angles[i]);
     }
+  }
+  void key(float gray, int i) {
+    fill(gray);
+    rect(100, 50+(i*70), 50, 50);
+    text(airlines[i], 200, 80+(i*70));
   }
 }
