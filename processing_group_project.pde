@@ -9,6 +9,7 @@ ArrayList<FlightEntry> filteredList = new ArrayList<>();
 PFont stdFont;
 PFont headFont;
 PFont widgetFont;
+PImage cursor;
 final int stdFontSize = 18;
 final int headFontSize = 48;
 int cntNumFl = 0; //Counting the number of flights in total
@@ -46,6 +47,7 @@ void setup()
   stdFont = loadFont("AgencyFB-Bold-18.vlw");
   headFont = loadFont("AgencyFB-Bold-48.vlw");
   widgetFont = loadFont("Dubai-Medium-48.vlw");
+  cursor = loadImage("Cursor.png");
 
   // Load the CSV file
   Table table;
@@ -89,6 +91,7 @@ void draw() {
       break;
     }
   }
+  cursor(cursor, 0, 14);
 }
 
 //this Method accept input from the user(mouseClick) (MAINLY FOR WIDGET USE!) //also, to change screens!
