@@ -2,7 +2,9 @@ class ScreenBarGraph extends Screen //THIS CLASS CONTAIN THE SCREEN WHERE THE GR
 {
   Widget backBtn;
   Widget firstBtn;
+  Widget middleBtn;
   Widget secondBtn;
+  Widget filterBtn;
   
   boolean showFilteredGraph = false; //for FilteredBarChart
   boolean showFilteredGraph2 = false; //for FilteredBarChart
@@ -13,7 +15,9 @@ class ScreenBarGraph extends Screen //THIS CLASS CONTAIN THE SCREEN WHERE THE GR
   {
     super(ScreenId.BarGraph);
     backBtn = addWidget(1150, 30, 100, 50, 255, "Go Back");
+    filterBtn = addWidget(1150, 30+100, 100, 50, 255, "Filter");
     firstBtn = addWidget(200, 600, 300, 100, 255, "First Half Of the Month");
+    middleBtn = addWidget(200, 600, 300, 100, 255, "First Half Of the Month");
     secondBtn = addWidget(800, 600, 300, 100, 255, "Final Half Of the Month");
   }
   
@@ -103,7 +107,7 @@ class ScreenBarGraph extends Screen //THIS CLASS CONTAIN THE SCREEN WHERE THE GR
     text("0", 150, 400);
     
     textFont(headFont);
-    textSize(headFontSize); //<>//
+    textSize(headFontSize); //<>// //<>//
     text(title, titleX, 50);
   } //<>//
   
@@ -112,7 +116,11 @@ class ScreenBarGraph extends Screen //THIS CLASS CONTAIN THE SCREEN WHERE THE GR
   {
     if (backBtn.onWidget(mouseX, mouseY))
     {
-      currentScreen = ScreenId.GraphSelector; //<>//
+      currentScreen = ScreenId.GraphSelector; //<>// //<>//
+    }
+    if (filterBtn.onWidget(mouseX, mouseY))
+    {
+      currentScreen = ScreenId.Filter;
     }
     if (firstBtn.onWidget(mouseX, mouseY))  //<>//
     {

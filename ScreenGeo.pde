@@ -1,11 +1,14 @@
 class ScreenGeo extends Screen //THIS CLASS CONTAINS THE SCREEN WHERE THE GEOGRAPHIC MAP IS!
 {
   PImage map;
+  PImage geoPl;
   ArrayList<State> states;
   ArrayList<Flight> flights;
   State firstState = null;
   Flight flight;
   boolean printedOnce;
+  float progress;
+  boolean linecompleted;
 
   Widget backBtn;
 
@@ -14,9 +17,13 @@ class ScreenGeo extends Screen //THIS CLASS CONTAINS THE SCREEN WHERE THE GEOGRA
   {
     super(ScreenId.Geo);
     map = loadImage("america_map.gif"); // Load the map image
+    geoPl = loadImage("GeoPlane.png"); // Load the image of a plane
+    geoPl.resize(68, 37);
     states = new ArrayList<State>();
-    //flight = null;
+    flight = null;
     printedOnce = false;
+    progress = 0.1;
+    linecompleted = false;
 
     // Define cities with manual screen coordinates
     addStates();
@@ -84,47 +91,89 @@ class ScreenGeo extends Screen //THIS CLASS CONTAINS THE SCREEN WHERE THE GEOGRA
     background(defaultColor);
 
     drawWidgets();
-    
+
     textAlign(LEFT, CENTER);
 
     //background(255);
+    imageMode(CORNER);
     image(map, 0, 0, 800, 500);
 
 
     // Draw states
     fill(0);
-    for (State state : states) 
-    {
-      ellipse(state.x, state.y, 8, 8);
+//<<<<<<< HEAD
+//    for (State state : states) 
+//    {
+//      ellipse(state.x, state.y, 8, 8);
+//=======
+    for (State state : states) {
+      ellipse(state.x, state.y, 7, 7);
+//>>>>>>> b1f9299f68b41eb0d23e4b99f1c134b3ad2d092c
     }
 
     // Draw flight paths
-    stroke(0, 100, 255);
-    strokeWeight(2);
-    if (flight != null) {
-      line(flight.start.x, flight.start.y, flight.end.x, flight.end.y);
-      text ("15 Earliest flights from " + flight.start.name + " to " + flight.end.name, 840, 30);
 
-      int textPrYGeo = 50;
-      int counter = 0;
-      for (int pri = 0; pri < 563737 - 1; pri ++) {
-        FlightEntry data = dataList.get(pri);
-        //println(pri + ") Looking for: " + flight.start.name + " " + flight.end.name + " | from table : " +data.originStateABR + " " +data.destStateABR);
-        if (data.originStateABR.equals(flight.start.name) && data.destStateABR.equals(flight.end.name) && counter <= 14) {
+    if (flight != null) {
+
+
+      if (progress < 1) {
+        progress += 0.01;  // speed of drawing
+      } else {
+        linecompleted = true; // Marking the line as completed
+      }
+      float x1 = flight.start.x;
+      float y1 = flight.start.y;
+      float x2 = flight.end.x;
+      float y2 = flight.end.y;
+      float angle = atan2(y2 - y1, x2 - x1);
+
+      float currentX = lerp(x1, x2, progress);
+      float currentY = lerp(y1, y2, progress);
+
+      // Draw the line gradually
+      stroke(0);
+      strokeWeight(2);
+      line(x1, y1, currentX, currentY);
+
+      pushMatrix();  // Save the current transformation matrix
+      translate(currentX, currentY);  // Move the origin to the current position
+      rotate(angle);  // Rotate by the calculated angle
+      imageMode(CENTER);  // Set image mode to center for rotation
+      image(geoPl, 0, 0);  // Draw the image at the rotated position
+      popMatrix();
+
+      if (linecompleted) {
+        //line(flight.start.x, flight.start.y, flight.end.x, flight.end.y);
+        text ("15 Earliest flights from " + flight.start.name + " to " + flight.end.name, 840, 30);
+
+        ArrayList<ArrayList<Object>> sortFl = new ArrayList<>();
+
+        for (int pri = 0; pri < 563737 - 1; pri ++) {
+          FlightEntry data = dataList.get(pri);
+          //println(pri + ") Looking for: " + flight.start.name + " " + flight.end.name + " | from table : " +data.originStateABR + " " +data.destStateABR);
+          if (data.originStateABR.equals(flight.start.name) && data.destStateABR.equals(flight.end.name) && (data.cancelled != 1)) {
+            sortFl.add(new ArrayList<>(Arrays.asList(data.depTime, data.arrTime, data.cancelled, data.departureState, data.arrivalState, data.flNumber, data.flightDate)));
+          }
+        }
+        sortFl.sort((a, b) -> Integer.compare((Integer) a.get(0), (Integer) b.get(0)));
+
+        int textPrYGeo = 50;
+        for (int inner = 0; inner < Math.min(15, sortFl.size()); inner++) {
           textSize(16);
-          text(data.flNumber + ") " + data.flightDate.split(" ")[0] + " from " + data.departureState + " to " + data.arrivalState, 820, textPrYGeo);
-          if (data.cancelled == 1)
-          {
-            text ("CANCELLED", 820, textPrYGeo+15);
-          }
-          else {
-            if (data.depTime < 1000) text ("from " + (int) data.depTime/100 + " : " + data.depTime%100, 820, textPrYGeo + 15);
-            else text ("from " + (Integer.toString(data.depTime)).substring(0, 2) + " : " + data.depTime%100, 820, textPrYGeo + 15);
-            if (data.arrTime < 1000) text (" to " + (int) data.arrTime/100 + " : " + data.arrTime%100, 905, textPrYGeo + 15);
-            else text (" to " + (Integer.toString(data.arrTime)).substring(0, 2) + " : " + data.arrTime%100, 905, textPrYGeo + 15);
-          }
+          int depTimeGeo =  (Integer) (sortFl.get(inner)).get(0);
+          int arrTimeGeo =  (Integer) (sortFl.get(inner)).get(1);
+          //int canGeo =  (Integer) (sortFl.get(inner)).get(2);
+          String stCiGeo =  ((String) (sortFl.get(inner)).get(3)).split(",")[0];
+          String endCiGeo =  ((String) (sortFl.get(inner)).get(4)).split(",")[0];
+          String flNumGeo =  (String) (sortFl.get(inner)).get(5);
+          String flDateGeo = (String) (sortFl.get(inner)).get(6);
+
+          text(flNumGeo + ") " + flDateGeo.split(" ")[0] + " from " + stCiGeo + " to " + endCiGeo, 820, textPrYGeo);
+          if (depTimeGeo < 1000) text ("from " + (int) depTimeGeo/100 + " : " + depTimeGeo%100, 820, textPrYGeo + 15);
+          else text ("from " + (Integer.toString(depTimeGeo)).substring(0, 2) + " : " + depTimeGeo%100, 820, textPrYGeo + 15);
+          if (arrTimeGeo < 1000) text (" to " + (int) arrTimeGeo/100 + " : " + arrTimeGeo%100, 895, textPrYGeo + 15);
+          else text (" to " + (Integer.toString(arrTimeGeo)).substring(0, 2) + " : " + arrTimeGeo%100, 895, textPrYGeo + 15);
           textPrYGeo += 35;
-          counter ++;
         }
       }
     }
@@ -144,6 +193,8 @@ class ScreenGeo extends Screen //THIS CLASS CONTAINS THE SCREEN WHERE THE GEOGRA
         } else {
           flight = new Flight(firstState, state); // Create a flight\
           firstState = null; // Reset selection
+          progress = 0.1;      // Reset progress for new animation
+          linecompleted = false;
         }
         break;
       }
@@ -172,6 +223,7 @@ class ScreenGeo extends Screen //THIS CLASS CONTAINS THE SCREEN WHERE THE GEOGRA
     {
       this.start = start;
       this.end = end;
+      linecompleted = false;
     }
   }
 }

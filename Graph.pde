@@ -10,12 +10,6 @@ class Graph //THIS CLASS CONTAINS methods related to graph creation!
     this.sortedDestinationFrequencies = sortByValue(destinationFrequencies);
   }
   
-  //Overload contructor (to filter graphs!) do we need to overload the constructor or make different methods?
-  Graph(HashMap<String,Integer> Variable, String filter) 
-  {
- //   this.sortedDestinationFrequencies = filteredGraph(Variable, filter);
-  }
-  
   //this method load the Data for the Graph (mainBarChart-DEST/Frequencies)
   void loadGraphDataMainBarChart(ArrayList<FlightEntry> dataList) 
   {
