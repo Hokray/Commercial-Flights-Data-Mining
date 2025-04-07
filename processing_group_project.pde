@@ -20,6 +20,7 @@ final color defaultColor = color(173, 216, 230);
 ArrayList<Screen> screens;
 ScreenId currentScreen = ScreenId.Menu;   // id if current screen (starts on screen 1 for now)
 
+//Enum which stores the specific ID for each screen
 enum ScreenId 
 {
   Menu (0),
@@ -92,9 +93,12 @@ void setup()
 
 
 //MAIN DRAW
-void draw() {
-  for (Screen screen : screens) {
-    if (screen.screenId == currentScreen) {
+void draw() 
+{
+  for (Screen screen : screens) 
+  {
+    if (screen.screenId == currentScreen) 
+    {
       screen.draw();
       break;
     }
@@ -128,6 +132,7 @@ void keyPressed()
   }
 }
 
+//this method initiliaze the curren 
 void screenInit()
 {
   for (Screen screen : screens) 

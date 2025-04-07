@@ -39,5 +39,9 @@ class ScreenGraphSelector extends Screen //THIS CLASS CONTAIN THE SCREEN WHERE T
     {
       currentScreen = ScreenId.OtherGraph;
     }
+    if (anotherGraphSelectBtn.onWidget(mouseX, mouseY))
+    {
+      currentScreen = ScreenId.AnotherGraph;
+    }
   }
 }

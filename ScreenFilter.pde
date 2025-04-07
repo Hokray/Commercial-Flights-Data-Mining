@@ -4,6 +4,7 @@ class ScreenFilter extends Screen //THIS CLASS CONTAIN THE SCREEN WHERE THE FILT
   Widget geoBtn;
   Widget barGraphBtn;
   Widget otherGraphBtn;
+  Widget AnotherGraphBtn;
   int pages = 0;    //Pages to show the informatiton
   int boxX = 220;
   int boxY = 50;
@@ -50,6 +51,7 @@ class ScreenFilter extends Screen //THIS CLASS CONTAIN THE SCREEN WHERE THE FILT
     geoBtn = addWidget(1150, 30+100, 100, 50, 255, "Geo");
     barGraphBtn = addWidget(1150, 30+200, 100, 50, 255, "Bar Graph");
     otherGraphBtn = addWidget(1150, 30+300, 100, 50, 255, "Other Graph");
+    AnotherGraphBtn = addWidget(1150, 30+400, 100, 50, 255, "Another Graph");
     
     pageInput = new TextInput(boxX, boxY, boxWidth, boxHeight, #FFFFFF, true);
     
@@ -409,6 +411,11 @@ class ScreenFilter extends Screen //THIS CLASS CONTAIN THE SCREEN WHERE THE FILT
     
     if (otherGraphBtn.onWidget(mouseX, mouseY)) {
       currentScreen = ScreenId.OtherGraph;
+    }
+    
+    if (AnotherGraphBtn.onWidget(mouseX, mouseY)) 
+    {
+      currentScreen = ScreenId.AnotherGraph;
     }
     
     pageInput.setActive(pageInput.onWidget(mouseX, mouseY)); // Set pageInput active if moused over.

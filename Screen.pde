@@ -11,6 +11,7 @@ abstract class Screen //TEMPLATE FOR ALL THE SCREENS USED IN THE PROGRAM
   
   void init() {}
   
+  //Constructor for the abstract class Screen
   Screen(ScreenId screenId) 
   {
     this.screenId = screenId;
@@ -31,6 +32,7 @@ abstract class Screen //TEMPLATE FOR ALL THE SCREENS USED IN THE PROGRAM
     return widget;
   }
   
+  //this method draw the widgets in the current Screen
   void drawWidgets()
   {
     for (int i = 0; i < widgets.size(); i++)
@@ -40,6 +42,7 @@ abstract class Screen //TEMPLATE FOR ALL THE SCREENS USED IN THE PROGRAM
     }
   }
   
+  //this method return the current ScreenId
   ScreenId getId() 
   {
     return this.screenId;

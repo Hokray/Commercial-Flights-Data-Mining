@@ -38,6 +38,7 @@ class TextInput //Class TextInput (To be able to input text!)
     }
   }
   
+  //this method capture keypresses from the user keyboard
   String keyPressed() 
   {
     // Backspace removes the last character

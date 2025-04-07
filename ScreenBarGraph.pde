@@ -21,7 +21,7 @@ class ScreenBarGraph extends Screen //THIS CLASS CONTAIN THE SCREEN WHERE THE GR
     secondBtn = addWidget(800, 600, 300, 100, 255, "Final Half Of the Month");
   }
   
-  @Override
+  //this method initiliaze specific parts of this screen (for the graphs!)
   void init() 
   {
     if (showFilteredGraph)
@@ -105,7 +105,7 @@ class ScreenBarGraph extends Screen //THIS CLASS CONTAIN THE SCREEN WHERE THE GR
     text("10000", 150, 300);
     text("5000", 150, 350);
     text("0", 150, 400);
-    
+     //<>//
     textFont(headFont);
     textSize(headFontSize); //<>// //<>//
     text(title, titleX, 50);
@@ -114,7 +114,7 @@ class ScreenBarGraph extends Screen //THIS CLASS CONTAIN THE SCREEN WHERE THE GR
   @Override
   void mousePressed()
   {
-    if (backBtn.onWidget(mouseX, mouseY))
+    if (backBtn.onWidget(mouseX, mouseY)) //<>//
     {
       currentScreen = ScreenId.GraphSelector; //<>// //<>//
     }
