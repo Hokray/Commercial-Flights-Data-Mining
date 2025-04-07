@@ -6,8 +6,6 @@ class ScreenAnotherGraph extends Screen
   float margin = 60;
   boolean dataProcessed = false;
   
-  
-  
   //Constructor of class ScreenAnotherGraph
   ScreenAnotherGraph()
   { 
@@ -17,19 +15,14 @@ class ScreenAnotherGraph extends Screen
   }
   
   
-  
   @Override
   void draw()
   {
     background(defaultColor);
     drawWidgets();
     drawAxes();
-    
-    //if (!dataProcessed)
-    //{
-      calculateFlights(filteredList); // WE FILTER THE LIST
-      //dataProcessed = true;
-    //}
+    text(screenId.value(), 20, 30);
+    calculateFlights(filteredList); // WE FILTER THE LIST (IN THE SCREENFILTER SCREEN!)
     makeLineGraph();  
   }
   
@@ -43,29 +36,24 @@ class ScreenAnotherGraph extends Screen
     if (filterBtn.onWidget(mouseX, mouseY))
     {
       currentScreen = ScreenId.Filter;
-    }  
-    
+    }   
   }
   
   //this method will modify the numOfFightsPerDay array by counting the num of flights per day.
   void calculateFlights(ArrayList<FlightEntry> list)
   {
+    for (int i = 0; i < numOfFlightsPerDay.length; i++)
+    {
+      numOfFlightsPerDay[i] = 0;
+    }
     for (FlightEntry flight: list)
     {
       String date = flight.date;
       String strDate = date.split("/")[1];
       int day = Integer.parseInt(strDate); //current day
      numOfFlightsPerDay[day - 1] += 1;  
-     if (numOfFlightsPerDay[30] == 18862)
-     {
-        break;
-     }
-       
-   }
-
-  }
-  
-  
+    }
+  } 
   int days = numOfFlightsPerDay.length; 
  
   //this method will make the LineGraph
@@ -75,7 +63,6 @@ class ScreenAnotherGraph extends Screen
     {
       println("Day " + (i + 1) + ": " + numOfFlightsPerDay[i]);
     }
-   // stroke(0, 0, 255);
     strokeWeight(2);
     noFill();
   
@@ -88,36 +75,34 @@ class ScreenAnotherGraph extends Screen
       ellipse(x, y, 5, 5); // Draw points on the graph
     }
     endShape();     
-  }
-   
+   }
   
   
   //this method draw the Axes (X = days, Y = amount of flights)
   void drawAxes() 
   {
-  stroke(0);
-  line(margin, height - margin, margin, margin); // Y-axis
-  line(margin, height - margin, width - margin, height - margin); // X-axis
+    stroke(0);
+    line(margin, height - margin, margin, margin); // Y-axis
+    line(margin, height - margin, width - margin, height - margin); // X-axis
+    
+    fill(0);
+    textAlign(CENTER);
   
-  fill(0);
-  textAlign(CENTER);
-  
-  // Labels for X-axis (Days)
-  for (int i = 0; i < days; i++)
-    {
-      float x = map(i, 0, days - 1, margin, width - margin);
-      text(i + 1, x, height - margin + 15); // Day labels
-      //text("M", x, height - margin + 30);
-    }
-    // Labels for Y-axis (Flights) THIS NEED TO BE BIGGER, (MORE THAN 30)
-    for (int i = 0; i <= 30000; i += 5000) 
-    { 
-      float y = map(i, 0, 30000, height - margin, margin);
-      if (i != 0)
-      {       
-        text(i, margin - 30, y + 10);
+    // Labels for X-axis (Days)
+    for (int i = 0; i < days; i++)
+      {
+        float x = map(i, 0, days - 1, margin, width - margin);
+        text(i + 1, x, height - margin + 15); // Day labels
       }
-    }
+      // Labels for Y-axis (Flights) THIS NEED TO BE BIGGER, (MORE THAN 30)
+     for (int i = 0; i <= 30000; i += 5000) 
+      { 
+        float y = map(i, 0, 30000, height - margin, margin);
+        if (i != 0)
+        {       
+          text(i, margin - 30, y + 10);
+        }
+      }
     textSize(headFontSize);
     text("Amount Of Flights Per Day", width/2 , 50);
     textSize(stdFontSize);
