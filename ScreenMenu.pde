@@ -18,7 +18,7 @@ class ScreenMenu extends Screen //THIS CLASS CONTAINS THE SCREEN WHERE THE MENU 
   {
     background(defaultColor);
     drawWidgets();
-    text(screenId.value(), 20, 30);
+//    text(screenId.value(), 20, 30);
     text(title, width/4 - 150, height/2 + 100);
     strokeWeight(3);
     line(0, height/2 + 70, width, height/2 + 70);

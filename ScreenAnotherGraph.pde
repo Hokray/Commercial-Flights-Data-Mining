@@ -21,7 +21,7 @@ class ScreenAnotherGraph extends Screen
     background(defaultColor);
     drawWidgets();
     drawAxes();
-    text(screenId.value(), 20, 30);
+//    text(screenId.value(), 20, 30);
     calculateFlights(filteredList); // WE FILTER THE LIST (IN THE SCREENFILTER SCREEN!)
     makeLineGraph();  
   }
