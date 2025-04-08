@@ -38,7 +38,7 @@ class ScreenBarGraph extends Screen //THIS CLASS CONTAIN THE SCREEN WHERE THE GR
   {
     background(defaultColor);
     drawWidgets();
-//    text(screenId.value(), 20, 30);
+    text(screenId.value(), 20, 30);
 
     textFont(stdFont);
     textSize(stdFontSize);

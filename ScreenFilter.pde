@@ -151,7 +151,7 @@ class ScreenFilter extends Screen //THIS CLASS CONTAIN THE SCREEN WHERE THE FILT
   {
     background(defaultColor);
     drawWidgets();
-//    text(screenId.value(), 20, 30);
+    text(screenId.value(), 20, 30);
     pageInput.draw();
     destAptInput.draw();
     oriAptInput.draw();
