@@ -1,31 +1,30 @@
-class ScreenOtherGraph extends Screen //This Screen contain the PieChart
+class ScreenOtherGraph extends Screen
 {
   Widget backBtn;
   Widget filterBtn;
   Graph graph = new Graph();
   double[] angles = { 0, 0, 0, 0, 0, 0, 0, 0, 0 };
   String[] airlines = { "AA", "AS", "B6", "DL", "F9", "G4", "HA", "NK", "UA" };
-  
-  //Constructor of the screenOtherGraph
-  ScreenOtherGraph() 
-  {
+
+  ScreenOtherGraph() {
     super(ScreenId.OtherGraph);
     backBtn = addWidget(1150, 30, 100, 50, 255, "Go Back");
     filterBtn = addWidget(1150, 30+100, 100, 50, 255, "Filter");     
   }
-  
-  @Override
+
   void draw()
   {
     background(defaultColor);
     drawWidgets();
     text(screenId.value(), 20, 30);
     textAlign(CENTER);
-    text(("Frequency of flights by airline"), width/2, 50);
+    textSize(headFontSize);
+    text(("Frequancy of flights by airline"), width/2+140, 70);
+    fill(160);
+    rect(60, 30, 320, 660, 15);
     pieChart(500, angles);
   }
-  
-  @Override
+
   void mousePressed()
   {
     if (backBtn.onWidget(mouseX, mouseY))
@@ -38,12 +37,10 @@ class ScreenOtherGraph extends Screen //This Screen contain the PieChart
     }
 
   }
-  
-  //this method generates the PieChart
-  void pieChart(float diameter, double[] angles) 
-  {
-    
-    for (FlightEntry entry:filteredList) {
+  void pieChart(float diameter, double[] angles) {
+    textSize(stdFontSize);
+    int[] values = { 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+    for (FlightEntry entry : filteredList) {
       for (int i = 0; i < 9; i++) {
         if (entry.airline.equalsIgnoreCase(airlines[i])) {
           angles[i]++;        
@@ -67,14 +64,10 @@ class ScreenOtherGraph extends Screen //This Screen contain the PieChart
       fill(szin);
       arc(width/2, height/2, diameter, diameter, lastAngle, lastAngle+radians((float)angles[i]));
       lastAngle += (float)radians((float)angles[i]);
-      
+      colorMode(RGB, 255);
     }
-    fill(0, 360, 0);
   }
-  
-  //this method places the legend for the PieChart
-  void key(color gray, int i) 
-  {
+  void key(color gray, int i, int[] values) {
     fill(gray);
     rect(100, 50+(i*70), 50, 50);
     text(airlines[i], 200, 80+(i*70));
