@@ -149,7 +149,7 @@ class ScreenFilter extends Screen
   {
     background(defaultColor);
     drawWidgets();
-    text(screenId.value(), 20, 30);
+//    text(screenId.value(), 20, 30);
     pageInput.draw();
     destAptInput.draw();
     oriAptInput.draw();

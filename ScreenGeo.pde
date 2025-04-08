@@ -93,8 +93,8 @@ class ScreenGeo extends Screen {
     }
 
     // Draw flight paths
-    stroke(0, 100, 255);
-    strokeWeight(2);
+//    stroke(0, 100, 255);
+//    strokeWeight(1);
     if (flight != null) {
       line(flight.start.x, flight.start.y, flight.end.x, flight.end.y);
       text ("15 Earliest flights from " + flight.start.name + " to " + flight.end.name, 840, 30);

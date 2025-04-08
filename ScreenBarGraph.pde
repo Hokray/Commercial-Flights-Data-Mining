@@ -31,7 +31,7 @@ class ScreenBarGraph extends Screen {
   void draw() {
     background(defaultColor);
     drawWidgets();
-    text(screenId.value(), 20, 30);
+//    text(screenId.value(), 20, 30);
 
     textFont(stdFont);
     textSize(stdFontSize);

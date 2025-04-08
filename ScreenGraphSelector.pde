@@ -15,7 +15,7 @@ class ScreenGraphSelector extends Screen
   {
     background(defaultColor);
     drawWidgets();
-    text(screenId.value(), 20, 30);
+//    text(screenId.value(), 20, 30);
   }
   
   void mousePressed()
