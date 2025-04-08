@@ -1,4 +1,4 @@
-class ScreenOtherGraph extends Screen //when you enter here, it turns all buttons and text to gray, why?
+class ScreenOtherGraph extends Screen //This Screen contain the PieChart
 {
   Widget backBtn;
   Widget filterBtn;

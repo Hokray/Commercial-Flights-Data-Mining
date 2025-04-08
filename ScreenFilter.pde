@@ -49,9 +49,9 @@ class ScreenFilter extends Screen //THIS CLASS CONTAIN THE SCREEN WHERE THE FILT
     super(ScreenId.Filter);
     backBtn = addWidget(1150, 30, 100, 50, 255, "Go Back");
     geoBtn = addWidget(1150, 30+100, 100, 50, 255, "Geo");
-    barGraphBtn = addWidget(1150, 30+200, 100, 50, 255, "Bar Graph");
-    otherGraphBtn = addWidget(1150, 30+300, 100, 50, 255, "Other Graph");
-    AnotherGraphBtn = addWidget(1150, 30+400, 100, 50, 255, "Another Graph");
+    barGraphBtn = addWidget(1150, 30+200, 100, 50, 255, "Bar Chart");
+    otherGraphBtn = addWidget(1150, 30+300, 100, 50, 255, "Pie Chart");
+    AnotherGraphBtn = addWidget(1150, 30+400, 100, 50, 255, "Line Chart");
     
     pageInput = new TextInput(boxX, boxY, boxWidth, boxHeight, #FFFFFF, true);
     

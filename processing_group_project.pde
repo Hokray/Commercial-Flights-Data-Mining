@@ -1,7 +1,7 @@
-//MAIN METHOD    //CHANGE BACKGROUND TO be an IMAGE!!! download some image find in WWW
+//MAIN METHOD  
 import java.util.*;
 
-//another good idea for implementation is that for the graphs, if the mouse is over one of the bar chart for example, it will show some stroke and on the bottom it will tell the full information?
+
 
 //GLOBAL VARIABLES DECLARATIONS
 ArrayList<FlightEntry> dataList = new ArrayList<>();
@@ -75,7 +75,6 @@ void setup()
   //print data in the terminal
   dataList.get(0).printData();
 
-  //Create the Search engine
 
   // WE CREATE THE SCREENS AT THE END (for it to work properly!)
   // create the screens

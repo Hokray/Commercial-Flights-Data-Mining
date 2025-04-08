@@ -101,14 +101,11 @@ class ScreenGeo extends Screen //THIS CLASS CONTAINS THE SCREEN WHERE THE GEOGRA
 
     // Draw states
     fill(0);
-//<<<<<<< HEAD
-//    for (State state : states) 
-//    {
-//      ellipse(state.x, state.y, 8, 8);
-//=======
-    for (State state : states) {
+
+    for (State state : states) 
+    {
       ellipse(state.x, state.y, 7, 7);
-//>>>>>>> b1f9299f68b41eb0d23e4b99f1c134b3ad2d092c
+
     }
 
     // Draw flight paths
