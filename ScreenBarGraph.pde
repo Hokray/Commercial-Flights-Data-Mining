@@ -1,4 +1,5 @@
-class ScreenBarGraph extends Screen {
+class ScreenBarGraph extends Screen //THIS CLASS CONTAIN THE SCREEN WHERE THE GRAPH APPEARS!
+{
   Widget backBtn;
   Widget firstBtn;
   Widget middleBtn;
@@ -6,10 +7,12 @@ class ScreenBarGraph extends Screen {
   Widget filterBtn;
   
   boolean showFilteredGraph = false; //for FilteredBarChart
-  boolean showFilteredGraph2 = false;
+  boolean showFilteredGraph2 = false; //for FilteredBarChart
   Graph graph = new Graph();
-
-  ScreenBarGraph() {
+  
+  //Constructor of class ScreenBarGraph
+  ScreenBarGraph() 
+  {
     super(ScreenId.BarGraph);
     backBtn = addWidget(1150, 30, 100, 50, 255, "Go Back");
     filterBtn = addWidget(1150, 30+100, 100, 50, 255, "Filter");
@@ -18,7 +21,9 @@ class ScreenBarGraph extends Screen {
     secondBtn = addWidget(800, 600, 300, 100, 255, "Final Half Of the Month");
   }
   
-  void init() {
+  //this method initiliaze specific parts of this screen (for the graphs!)
+  void init() 
+  {
     if (showFilteredGraph)
       graph.loadGraphDataFiltered(filteredList, true);
     else if (showFilteredGraph2)
@@ -28,10 +33,12 @@ class ScreenBarGraph extends Screen {
 
   }
   
-  void draw() {
+  @Override
+  void draw() 
+  {
     background(defaultColor);
     drawWidgets();
-//    text(screenId.value(), 20, 30);
+    text(screenId.value(), 20, 30);
 
     textFont(stdFont);
     textSize(stdFontSize);
@@ -98,14 +105,16 @@ class ScreenBarGraph extends Screen {
     text("10000", 150, 300);
     text("5000", 150, 350);
     text("0", 150, 400);
-    
+     //<>//
     textFont(headFont);
     textSize(headFontSize); //<>// //<>//
     text(title, titleX, 50);
-  }
+  } //<>//
   
-  void mousePressed() {
-    if (backBtn.onWidget(mouseX, mouseY))
+  @Override
+  void mousePressed()
+  {
+    if (backBtn.onWidget(mouseX, mouseY)) //<>//
     {
       currentScreen = ScreenId.GraphSelector; //<>// //<>//
     }
@@ -113,7 +122,7 @@ class ScreenBarGraph extends Screen {
     {
       currentScreen = ScreenId.Filter;
     }
-    if (firstBtn.onWidget(mouseX, mouseY)) 
+    if (firstBtn.onWidget(mouseX, mouseY))  //<>//
     {
       showFilteredGraph = !showFilteredGraph;
       showFilteredGraph2 = false;

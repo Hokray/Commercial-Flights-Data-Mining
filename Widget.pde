@@ -1,4 +1,4 @@
-class Widget //Class Widget is reviewed
+class Widget //this class contain the fields to create a widget
 {
   int x_pos;
   int y_pos;
