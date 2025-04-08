@@ -3,15 +3,17 @@ class ScreenOtherGraph extends Screen //This Screen contain the PieChart
   Widget backBtn;
   Widget filterBtn;
   Graph graph = new Graph();
-  double[] angles = { 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+  double[] angles = new double[9];
   String[] airlines = { "AA", "AS", "B6", "DL", "F9", "G4", "HA", "NK", "UA" };
+  int[] values = {0,0,0,0,0,0,0,0,0};
+  
   
   //Constructor of the screenOtherGraph
   ScreenOtherGraph() 
   {
     super(ScreenId.OtherGraph);
     backBtn = addWidget(1150, 30, 100, 50, 255, "Go Back");
-    filterBtn = addWidget(1150, 30+100, 100, 50, 255, "Filter");     
+    filterBtn = addWidget(1150, 30+100, 100, 50, 255, "Filter");
   }
   
   @Override
@@ -19,7 +21,7 @@ class ScreenOtherGraph extends Screen //This Screen contain the PieChart
   {
     background(defaultColor);
     drawWidgets();
-    text(screenId.value(), 20, 30);
+//    text(screenId.value(), 20, 30);
     textAlign(CENTER);
     text(("Frequency of flights by airline"), width/2, 50);
     pieChart(500, angles);
@@ -36,7 +38,6 @@ class ScreenOtherGraph extends Screen //This Screen contain the PieChart
     {
       currentScreen = ScreenId.Filter;
     }
-
   }
   
   //this method generates the PieChart
@@ -46,18 +47,19 @@ class ScreenOtherGraph extends Screen //This Screen contain the PieChart
     for (FlightEntry entry:filteredList) {
       for (int i = 0; i < 9; i++) {
         if (entry.airline.equalsIgnoreCase(airlines[i])) {
-          angles[i]++;        
+          values[i]++;
         }
       }
     }
     int subtotal = 0;
     for (int i = 0; i < angles.length; i++) {
-      subtotal += angles[i];
+      subtotal += values[i];
+      angles[i] = values[i];
     }
     for (int i = 0; i < angles.length; i++) {
       angles[i] = (angles[i]*360)/subtotal;
     }
-    
+
     float lastAngle = 0;
     for (int i = 0; i < angles.length; i++) {
       colorMode(HSB, 360);
@@ -65,7 +67,7 @@ class ScreenOtherGraph extends Screen //This Screen contain the PieChart
       //float gray = map(i, 0, angles.length, 0, 255);
       key(szin, i);
       fill(szin);
-      arc(width/2, height/2, diameter, diameter, lastAngle, lastAngle+radians((float)angles[i]));
+      arc(width/2+140, height/2+40, diameter, diameter, lastAngle, lastAngle+radians((float)angles[i]), PIE);
       lastAngle += (float)radians((float)angles[i]);
       
     }
@@ -77,6 +79,6 @@ class ScreenOtherGraph extends Screen //This Screen contain the PieChart
   {
     fill(gray);
     rect(100, 50+(i*70), 50, 50);
-    text(airlines[i], 200, 80+(i*70));
+    text(airlines[i] + " ( " + values[i] + " ) flights", 260, 80+(i*70));
   }
 }
