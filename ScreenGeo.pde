@@ -1,4 +1,5 @@
-class ScreenGeo extends Screen {
+class ScreenGeo extends Screen //THIS CLASS CONTAINS THE SCREEN WHERE THE GEOGRAPHIC MAP IS!
+{
   PImage map;
   PImage geoPl;
   ArrayList<State> states;
@@ -12,7 +13,8 @@ class ScreenGeo extends Screen {
   Widget backBtn;
 
   // Constructor automatically initializes the map and states
-  ScreenGeo() {
+  ScreenGeo() 
+  {
     super(ScreenId.Geo);
     map = loadImage("america_map.gif"); // Load the map image
     geoPl = loadImage("GeoPlane.png"); // Load the image of a plane
@@ -29,7 +31,8 @@ class ScreenGeo extends Screen {
     backBtn = addWidget(1150, 30, 100, 50, 255, "Go Back");
   }
 
-  void addStates() {
+  void addStates() 
+  {
     states.add(new State("WA", 110, 72));
     states.add(new State("OR", 90, 130));
     states.add(new State("CA", 80, 263));
@@ -81,8 +84,10 @@ class ScreenGeo extends Screen {
     states.add(new State("AK", 97, 420));
     states.add(new State("HI", 228, 475));
   }
-
-  void draw() {
+  
+  @Override
+  void draw() 
+  {
     background(defaultColor);
 
     drawWidgets();
@@ -96,8 +101,14 @@ class ScreenGeo extends Screen {
 
     // Draw states
     fill(0);
+//<<<<<<< HEAD
+//    for (State state : states) 
+//    {
+//      ellipse(state.x, state.y, 8, 8);
+//=======
     for (State state : states) {
       ellipse(state.x, state.y, 7, 7);
+//>>>>>>> b1f9299f68b41eb0d23e4b99f1c134b3ad2d092c
     }
 
     // Draw flight paths
@@ -168,8 +179,9 @@ class ScreenGeo extends Screen {
     }
   }
 
-
-  void mousePressed() {
+  @Override
+  void mousePressed()
+  {
     if (backBtn.onWidget(mouseX, mouseY)) {
       currentScreen = ScreenId.Filter;
     }
@@ -189,8 +201,9 @@ class ScreenGeo extends Screen {
     }
   }
 
-  // State class
-  class State {
+  // INNER State class
+  class State 
+  {
     String name;
     float x, y;
 
@@ -201,11 +214,13 @@ class ScreenGeo extends Screen {
     }
   }
 
-  // Flight class
-  class Flight {
+  // INNER Flight class
+  class Flight 
+  {
     State start, end;
 
-    Flight(State start, State end) {
+    Flight(State start, State end)
+    {
       this.start = start;
       this.end = end;
       linecompleted = false;

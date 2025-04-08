@@ -1,4 +1,4 @@
-class Widget //Class Widget is reviewed
+class Widget 
 {
   int x_pos;
   int y_pos;

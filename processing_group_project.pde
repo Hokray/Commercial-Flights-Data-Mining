@@ -20,22 +20,30 @@ final color defaultColor = color(173, 216, 230);
 ArrayList<Screen> screens;
 ScreenId currentScreen = ScreenId.Menu;   // id if current screen (starts on screen 1 for now)
 
-enum ScreenId {
+//Enum which stores the specific ID for each screen
+enum ScreenId 
+{
   Menu (0),
     Filter (1),
     Geo (11),
     GraphSelector (2),
     BarGraph (21),
-    OtherGraph (22);
+    OtherGraph (22),
+    AnotherGraph (23);
+    
 
   private int index;
 
-  ScreenId(int index) {
-    this.index = index;
+
+  ScreenId(int index)
+  {
+      this.index = index;
   }
 
-  public int value() {
-    return index;
+  public int value() 
+  { 
+      return index; 
+
   }
 }
 
@@ -78,15 +86,19 @@ void setup()
   screens.add(new ScreenGeo());
   screens.add(new ScreenGraphSelector());
   screens.add(new ScreenOtherGraph());
+  screens.add(new ScreenAnotherGraph());
   long endTime = System.currentTimeMillis();
   println("Loaded in " + (endTime - startTime)/1000.0 + " seconds.");
 }
 
 
 //MAIN DRAW
-void draw() {
-  for (Screen screen : screens) {
-    if (screen.screenId == currentScreen) {
+void draw() 
+{
+  for (Screen screen : screens) 
+  {
+    if (screen.screenId == currentScreen) 
+    {
       screen.draw();
       break;
     }
@@ -95,9 +107,12 @@ void draw() {
 }
 
 //this Method accept input from the user(mouseClick) (MAINLY FOR WIDGET USE!) //also, to change screens!
-void mousePressed() {
-  for (Screen screen : screens) {
-    if (screen.screenId == currentScreen) {
+void mousePressed()
+{
+  for (Screen screen : screens) 
+  {
+    if (screen.screenId == currentScreen)
+    {
       screen.mousePressed();
       break;
     }
@@ -105,18 +120,25 @@ void mousePressed() {
 }
 
 // This method receive Keyboard Input from the User (to search a flight!)
-void keyPressed() {
-  for (Screen screen : screens) {
-    if (screen.screenId == currentScreen) {
+void keyPressed() 
+{
+  for (Screen screen : screens)
+  {
+    if (screen.screenId == currentScreen) 
+    {
       screen.keyPressed();
       break;
     }
   }
 }
 
-void screenInit() {
-  for (Screen screen : screens) {
-    if (screen.screenId == currentScreen) {
+//this method initiliaze the curren 
+void screenInit()
+{
+  for (Screen screen : screens) 
+  {
+    if (screen.screenId == currentScreen) 
+    {
       screen.init();
       break;
     }
