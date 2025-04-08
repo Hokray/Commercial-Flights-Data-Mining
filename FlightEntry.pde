@@ -1,4 +1,4 @@
-class FlightEntry //IGNORE THIS CLASS FOR NOW (ONLY READ DATA/DONE!)
+class FlightEntry 
 { 
   // this class should read the data from a csv file and store each line in a separate
   //class the seperate instances of the class can be done in the main 

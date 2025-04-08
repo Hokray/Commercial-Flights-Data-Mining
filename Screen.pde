@@ -1,13 +1,19 @@
-abstract class Screen {
+abstract class Screen //TEMPLATE FOR ALL THE SCREENS USED IN THE PROGRAM 
+{
   ScreenId screenId;
   ArrayList<Widget> widgets;
   
   abstract void draw();
-  abstract void mousePressed();
+  
+  abstract void mousePressed(); //forces all other screens to have DRAW and MOUSEPRESSED! (their own implementation!)
+  
   void keyPressed() {} 
+  
   void init() {}
   
-  Screen(ScreenId screenId) {
+  //Constructor for the abstract class Screen
+  Screen(ScreenId screenId) 
+  {
     this.screenId = screenId;
     this.widgets = new ArrayList<Widget>();
   }
@@ -26,7 +32,9 @@ abstract class Screen {
     return widget;
   }
   
-  void drawWidgets() {
+  //this method draw the widgets in the current Screen
+  void drawWidgets()
+  {
     for (int i = 0; i < widgets.size(); i++)
     {
       Widget aWidget = (Widget) widgets.get(i);
@@ -34,7 +42,9 @@ abstract class Screen {
     }
   }
   
-  ScreenId getId() {
+  //this method return the current ScreenId
+  ScreenId getId() 
+  {
     return this.screenId;
   }
   
