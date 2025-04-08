@@ -20,7 +20,7 @@ class ScreenGraphSelector extends Screen //THIS CLASS CONTAIN THE SCREEN WHERE T
   {
     background(defaultColor);
     drawWidgets();
-//    text(screenId.value(), 20, 30);
+    text(screenId.value(), 20, 30);
   }
   
   @Override

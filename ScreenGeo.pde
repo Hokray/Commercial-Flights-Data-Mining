@@ -109,8 +109,7 @@ class ScreenGeo extends Screen //THIS CLASS CONTAINS THE SCREEN WHERE THE GEOGRA
     }
 
     // Draw flight paths
-    stroke(0, 100, 255);
-    strokeWeight(2);
+
     if (flight != null) {
 
 
