@@ -128,8 +128,8 @@ class ScreenGeo extends Screen //THIS CLASS CONTAINS THE SCREEN WHERE THE GEOGRA
       float currentY = lerp(y1, y2, progress);
 
       // Draw the line gradually
-      stroke(0);
-      strokeWeight(2);
+//      stroke(0);
+//      strokeWeight(2);
       line(x1, y1, currentX, currentY);
 
       pushMatrix();  // Save the current transformation matrix

@@ -151,7 +151,7 @@ class ScreenFilter extends Screen //THIS CLASS CONTAIN THE SCREEN WHERE THE FILT
   {
     background(defaultColor);
     drawWidgets();
-    text(screenId.value(), 20, 30);
+//    text(screenId.value(), 20, 30);
     pageInput.draw();
     destAptInput.draw();
     oriAptInput.draw();
@@ -164,10 +164,10 @@ class ScreenFilter extends Screen //THIS CLASS CONTAIN THE SCREEN WHERE THE FILT
     delayInput.draw();
     
     textAlign(LEFT, TOP);
-    strokeWeight(2);
+//    strokeWeight(2);
     line(width/4, 20, width/4, height-20);
     line(width/4*3, 20, width/4*3, height-20);
-    strokeWeight(1);
+//    strokeWeight(1);
 
     textFont(stdFont);
     textSize(stdFontSize);
