@@ -1,4 +1,4 @@
-class ScreenAnotherGraph extends Screen
+class ScreenAnotherGraph extends Screen //this class contain the screen of the LineGraph
 {
   Widget backBtn;
   Widget filterBtn;
@@ -21,7 +21,6 @@ class ScreenAnotherGraph extends Screen
     background(defaultColor);
     drawWidgets();
     drawAxes();
-//    text(screenId.value(), 20, 30);
     calculateFlights(filteredList); // WE FILTER THE LIST (IN THE SCREENFILTER SCREEN!)
     makeLineGraph();  
   }
@@ -55,8 +54,9 @@ class ScreenAnotherGraph extends Screen
     }
   } 
   int days = numOfFlightsPerDay.length; 
+
  
-  //this method will make the LineGraph
+  //this method will produce the LineGraph
   void makeLineGraph()
   {
     for (int i = 0; i < numOfFlightsPerDay.length; i++) 

@@ -18,6 +18,7 @@ abstract class Screen //TEMPLATE FOR ALL THE SCREENS USED IN THE PROGRAM
     this.widgets = new ArrayList<Widget>();
   }
   
+  //this method add the widgets to an ArrayList of Widgets
   Widget addWidget(int x, int y, int width, int height, color widgetColor, String label) 
   {
     Widget widget = new Widget(x, y, width, height, widgetColor, label); 
@@ -25,6 +26,7 @@ abstract class Screen //TEMPLATE FOR ALL THE SCREENS USED IN THE PROGRAM
     return widget;
   }
   
+  //this method add the widgets to an ArrayList of Widgets (method Overloading)
   Widget addWidget(int x, int y, int width, int height, color widgetColor, String label, int textSize) 
   {
     Widget widget = new Widget(x, y, width, height, widgetColor, label, textSize); 

@@ -1,4 +1,4 @@
-class ScreenOtherGraph extends Screen
+class ScreenOtherGraph extends Screen //this class contains the screen of the PieChart
 {
   Widget backBtn;
   Widget filterBtn;
@@ -6,17 +6,19 @@ class ScreenOtherGraph extends Screen
   double[] angles = new double[9];
   String[] airlines = { "AA", "AS", "B6", "DL", "F9", "G4", "HA", "NK", "UA" };
 
-  ScreenOtherGraph() {
+  //Constructor of class ScreenOtherGraph
+  ScreenOtherGraph()
+  {
     super(ScreenId.OtherGraph);
     backBtn = addWidget(1150, 30, 100, 50, 255, "Go Back");
     filterBtn = addWidget(1150, 30+100, 100, 50, 255, "Filter");
   }
-
+  
+  @Override
   void draw()
   {
     background(defaultColor);
     drawWidgets();
-//    text(screenId.value(), 20, 30);
     textAlign(CENTER);
     textSize(headFontSize);
     text(("Frequancy of flights by airline"), width/2+140, 70);
@@ -24,7 +26,8 @@ class ScreenOtherGraph extends Screen
     rect(60, 30, 320, 660, 15);
     pieChart(500, angles);
   }
-
+  
+  @Override
   void mousePressed()
   {
     if (backBtn.onWidget(mouseX, mouseY))
@@ -36,12 +39,18 @@ class ScreenOtherGraph extends Screen
       currentScreen = ScreenId.Filter;
     }
   }
-  void pieChart(float diameter, double[] angles) {
+  
+  //THIS METHOD WILL CREATE THE PIECHART
+  void pieChart(float diameter, double[] angles)
+  {
     textSize(stdFontSize);
     int[] values = { 0, 0, 0, 0, 0, 0, 0, 0, 0 };
-    for (FlightEntry entry : filteredList) {
-      for (int i = 0; i < 9; i++) {
-        if (entry.airline.equalsIgnoreCase(airlines[i])) {
+    for (FlightEntry entry : filteredList) 
+    {
+      for (int i = 0; i < 9; i++) 
+      {
+        if (entry.airline.equalsIgnoreCase(airlines[i])) 
+        {
           values[i]++;
         }
       }
@@ -67,7 +76,10 @@ class ScreenOtherGraph extends Screen
       colorMode(RGB, 255);
     }
   }
-  void key(color gray, int i, int[] values) {
+  
+  //This method will develop the legend of the PieChart
+  void key(color gray, int i, int[] values) 
+  {
     fill(gray);
     rect(100, 50+(i*70), 50, 50);
     text(airlines[i] + " ( " + values[i] + " ) flights", 260, 80+(i*70));

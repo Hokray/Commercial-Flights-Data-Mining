@@ -23,7 +23,7 @@ ScreenId currentScreen = ScreenId.Menu;   // id if current screen (starts on scr
 //Enum which stores the specific ID for each screen
 enum ScreenId 
 {
-  Menu (0),
+    Menu (0),
     Filter (1),
     Geo (11),
     GraphSelector (2),
@@ -76,7 +76,7 @@ void setup()
   dataList.get(0).printData();
 
 
-  // WE CREATE THE SCREENS AT THE END (for it to work properly!)
+ 
   // create the screens
   screens = new ArrayList<Screen>();
   screens.add(new ScreenMenu());
@@ -131,7 +131,7 @@ void keyPressed()
   }
 }
 
-//this method initiliaze the curren 
+//this method initiliaze the current Screen
 void screenInit()
 {
   for (Screen screen : screens) 
