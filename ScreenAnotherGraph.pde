@@ -59,10 +59,6 @@ class ScreenAnotherGraph extends Screen //this class contain the screen of the L
   //this method will produce the LineGraph
   void makeLineGraph()
   {
-    for (int i = 0; i < numOfFlightsPerDay.length; i++) 
-    {
-      println("Day " + (i + 1) + ": " + numOfFlightsPerDay[i]);
-    }
     strokeWeight(2);
     noFill();
   

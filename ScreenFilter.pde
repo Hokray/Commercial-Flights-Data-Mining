@@ -72,33 +72,39 @@ class ScreenFilter extends Screen //THIS CLASS CONTAIN THE SCREEN WHERE THE FILT
     
   }
   
-  int[] milToHrs (int mil) {
+  int[] milToHrs (int mil)
+  {
     int hours = mil / 100;
     int mins = mil - (hours * 100);
     int[] array = {hours, mins};
     return array;
   }
     
-  int milToMins (int mil) {
+  int milToMins (int mil) 
+  {
     int[] array = milToHrs(mil);
     return array[0] * 60 + array[1];
   }
   
-  String formatHrs(int[] hrs) {
+  String formatHrs(int[] hrs)
+  {
     return String.format("%02d:%02d", hrs[0], hrs[1]);
   }
   
-  String formatHrs(int mil) {
+  String formatHrs(int mil) 
+  {
     int[] hrs = milToHrs(mil);
     return formatHrs(hrs);
   }
   
   // Turns "1/17/2022 00:00" into [2022, 1, 17]
-  int[] fromUsDate(String dateTimeString) {
+  int[] fromUsDate(String dateTimeString) 
+  {
     String dateString = dateTimeString.split(" ")[0];
     String[] components = dateString.split("/");
 
-    int[] returnval = {
+    int[] returnval = 
+    {
       parseInt(components[2]), // Year
       parseInt(components[0]), // Month
       parseInt(components[1]), // Day
@@ -107,10 +113,13 @@ class ScreenFilter extends Screen //THIS CLASS CONTAIN THE SCREEN WHERE THE FILT
   }
   
   // Turns "17-01-2022" into [2022, 1, 17]
-  int[] fromEuDate(String dateString) {
+  int[] fromEuDate(String dateString)
+  {
     String[] components = dateString.split("(/|-|\\.)");
-    if (components.length == 3) {
-      int[] returnval = {
+    if (components.length == 3) 
+    {
+      int[] returnval = 
+      {
         parseInt(components[2]), // Year
         parseInt(components[1]), // Month
         parseInt(components[0]), // Day
@@ -119,15 +128,18 @@ class ScreenFilter extends Screen //THIS CLASS CONTAIN THE SCREEN WHERE THE FILT
         returnval[0] += 2000;
       return returnval;
     }
-    else if (components.length == 2) {
-      int[] returnval = {
+    else if (components.length == 2)
+    {
+      int[] returnval = 
+      {
         2022, // Year
         parseInt(components[1]), // Month
         parseInt(components[0]), // Day
       };
       return returnval;
     }
-    else if (components.length == 1 && parseInt(components[0]) > 0) {
+    else if (components.length == 1 && parseInt(components[0]) > 0) 
+    {
       int[] returnval = {2022, 1, parseInt(components[0])};
       return returnval;
     }
@@ -135,12 +147,14 @@ class ScreenFilter extends Screen //THIS CLASS CONTAIN THE SCREEN WHERE THE FILT
   }
   
   // Turns [2022, 1, 17] into "17-01-2022"
-  String dateFormat(int[] dateArray) {
+  String dateFormat(int[] dateArray) 
+  {
     if (dateArray == null || dateArray.length < 3) return "";
     return String.format("%02d-%02d-%04d", dateArray[2], dateArray[1], dateArray[0]); 
   }
   
-  String dateFormat(String dateTimeString) {
+  String dateFormat(String dateTimeString) 
+  {
     int[] dateArray = fromUsDate(dateTimeString);
     return dateFormat(dateArray); 
   }
@@ -151,7 +165,6 @@ class ScreenFilter extends Screen //THIS CLASS CONTAIN THE SCREEN WHERE THE FILT
   {
     background(defaultColor);
     drawWidgets();
-//    text(screenId.value(), 20, 30);
     pageInput.draw();
     destAptInput.draw();
     oriAptInput.draw();
