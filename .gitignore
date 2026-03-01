@@ -1,1 +1,13 @@
-.DS_Store
+# Large data files
+flights_full.csv
+flights_limited.csv
+
+# Images / GIFs you don’t need in repo
+america_map.gif
+*.png
+
+# Autosave / temp files
+*.autosave
+
+# Processing sketch properties
+sketch.properties
